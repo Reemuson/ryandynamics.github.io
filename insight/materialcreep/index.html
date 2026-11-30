@@ -1,0 +1,581 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Material Creep | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Material Creep" />
+<meta name="author" content="Ryan H" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Test methodology and results for creep and dimensional drift across common 3D-printing materials, with actionable design takeaways for functional parts." />
+<meta property="og:description" content="Test methodology and results for creep and dimensional drift across common 3D-printing materials, with actionable design takeaways for functional parts." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/insight/materialcreep/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/insight/materialcreep/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-04-20T00:00:00+11:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Material Creep" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Ryan H"},"dateModified":"2025-10-05T00:00:00+11:00","datePublished":"2024-04-20T00:00:00+11:00","description":"Test methodology and results for creep and dimensional drift across common 3D-printing materials, with actionable design takeaways for functional parts.","headline":"Material Creep","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ryandynamics.com.au/insight/materialcreep/"},"url":"https://www.ryandynamics.com.au/insight/materialcreep/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/services/3d-printing/gallery/print-release-unit-01.jpg">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/services/3d-printing/gallery/print-release-unit-01.jpg">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main>
+						<div class="wrapper-page">
+				<section class="page insight" id="entry">
+					
+					<header class="entry-header">
+						<div class="entry-header-copy">
+							<h1>Material Creep</h1>
+							
+							<p class="page-deck">Dimensional stability of common FFF materials under sustained load and heat</p>
+							
+							<div class="page-meta">
+								<span>Ryan H</span>
+								<span>2024-4-20</span>
+								
+								
+								<a href="/projects-and-insights/?tag=3d-printing">
+3D Printing
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=material-selection">
+Material Selection
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=functional-parts">
+Functional Parts
+
+</a>
+								
+								
+							</div>
+						</div>
+						
+						<figure class="entry-hero-media">
+							
+							
+							
+							
+							<picture>
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/services/3d-printing/gallery/print-release-unit-01-360-30c00b884.webp 360w, /assets/images/services/3d-printing/gallery/print-release-unit-01-400-30c00b884.webp 400w, /assets/images/services/3d-printing/gallery/print-release-unit-01-640-30c00b884.webp 640w, /assets/images/services/3d-printing/gallery/print-release-unit-01-720-30c00b884.webp 720w, /assets/images/services/3d-printing/gallery/print-release-unit-01-800-30c00b884.webp 800w, /assets/images/services/3d-printing/gallery/print-release-unit-01-1024-30c00b884.webp 1024w" type="image/webp">
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/services/3d-printing/gallery/print-release-unit-01-360-30c00b884.jpg 360w, /assets/images/services/3d-printing/gallery/print-release-unit-01-400-30c00b884.jpg 400w, /assets/images/services/3d-printing/gallery/print-release-unit-01-640-30c00b884.jpg 640w, /assets/images/services/3d-printing/gallery/print-release-unit-01-720-30c00b884.jpg 720w, /assets/images/services/3d-printing/gallery/print-release-unit-01-800-30c00b884.jpg 800w, /assets/images/services/3d-printing/gallery/print-release-unit-01-1024-30c00b884.jpg 1024w" type="image/jpeg">
+  <img src="/assets/images/services/3d-printing/gallery/print-release-unit-01-800-30c00b884.jpg" alt="Physical prototype of a product design before manufacture in steel" width="1024" height="768">
+</picture>
+
+							
+							
+							<figcaption>Functional prints need material choices that match load, heat, and time.</figcaption>
+							
+						</figure>
+						
+					</header>
+
+					<div class="entry-body">
+						
+						<p class="entry-tldr">
+							<strong>TL;DR:</strong> For printed parts exposed to sustained load and warmth, <em>PC</em> showed the best creep resistance in the cited study, <em>ABS/ASA</em> were usable for moderate conditions, <em>Nylon</em> elongated significantly but did not rupture within the test window, and <em>PLA</em> fared worst for creep. Choose materials based on expected load and temperature, not just printability.
+						</p>
+						
+						
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>What is creep and why it matters</h2>
+
+<p><strong>Material creep</strong> is the tendency of a material to deform gradually under sustained stress, often accelerated by temperature. It is typically discussed in terms of <em>strain</em> (elongation) over time. For 3D-printed functional parts, such as hinges, clips, fixtures and brackets, creep shows up as parts that relax, sag, or drift out of tolerance under a constant load or in a warm environment.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>The study in plain English</h2>
+
+<p>A paper by <em>Oguz Dogan</em> et al. examined creep behaviour of common FFF materials (PLA, ABS, ASA/TPLA/CPE/Nylon/PC) under different loads and temperatures, using <em>ASTM D2990-17</em> procedures for specimen prep and measurement. The headline trends:</p>
+
+
+
+
+
+<ul>
+	
+	<li>Higher <em>load</em> and/or higher <em>temperature</em> increased elongation (strain) for all tested plastics.</li>
+	
+	<li><strong>Load</strong> was generally a stronger driver of elongation than temperature.</li>
+	
+	<li><strong>PLA</strong> had the poorest creep resistance; best reserved for room-temp, lightly loaded applications.</li>
+	
+	<li><strong>ABS/ASA</strong> were reasonable choices for moderate loads/temperatures, but not for severe conditions.</li>
+	
+	<li><strong>Nylon</strong> elongated substantially with load/heat yet did not rupture under the test conditions.</li>
+	
+	<li><strong>PC</strong> showed the highest resistance to creep among those tested; suitable for higher loads/temperatures.</li>
+	
+</ul>
+
+
+
+
+<div class="table-scroll">
+	<table class="table--compact">
+		<thead>
+			<tr>
+				
+				<th>Material (FFF)</th>
+				
+				<th>Relative creep resistance (study summary)</th>
+				
+				<th>Typical use guidance</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr>
+				
+				
+				<td>PLA</td>
+				
+				<td>Low</td>
+				
+				<td>Models, jigs away from heat, light duty</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>ABS / ASA</td>
+				
+				<td>Medium</td>
+				
+				<td>Moderate load, moderate temp; ASA for outdoor UV</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Nylon</td>
+				
+				<td>Medium-low (high elongation, no rupture)</td>
+				
+				<td>Tough parts where some drift is acceptable</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>PC</td>
+				
+				<td>High</td>
+				
+				<td>Functional parts in warm/service-load environments</td>
+				
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Design implications &amp; recommendations</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>Match material to service conditions:</strong> choose PC (or PC-blend) for warm, loaded parts; ABS/ASA for general fixtures; keep PLA for display or low-load room-temp parts.</li>
+	
+	<li><strong>Reduce sustained stress:</strong> shorten unsupported spans, use ribs/fillets, and spread load over larger contact area.</li>
+	
+	<li><strong>Mind temperature:</strong> keep functional parts away from heat sources; enclosures can trap warmth and accelerate creep.</li>
+	
+	<li><strong>Orient for strength:</strong> align layer lines with the principal load where possible to reduce through-layer deformation.</li>
+	
+	<li><strong>Test a coupon:</strong> for critical uses, print a small test bar and hang a representative load for 24-72 h; measure drift before committing.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Applying this in real projects</h2>
+
+<p>Understanding creep helps you choose the right material <em>and</em> geometry before you print. At Ryan Dynamics, I apply these findings when producing functional parts in ASA, ABS, and PC, balancing strength, temperature resistance, and dimensional accuracy.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Source</h2>
+
+<p>Full text (open access):</p>
+
+
+<div class="wrapper-buttons">
+	
+	
+	
+	<a href="https://www.sv-jme.eu/?ns_articles_pdf=/ns_articles/files/ojs30/191/63073da9a438a.pdf&id=6869"
+		class="button button-learn" target="_blank" rel="noopener">
+		Journal of Mechanical Engineering
+	</a>
+	
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Need a material decision?</h2>
+
+<div class="wrapper-buttons">
+	
+	
+	
+	<a href="/contact/"
+		class="button button-projects" target="_blank" rel="noopener">
+		Start a project
+	</a>
+	
+</div>
+
+
+
+						
+						
+						
+						
+						<!-- _includes/faq.html -->
+
+<h2>Common questions</h2>
+<div class="entry-questions">
+
+<details>
+	<summary>Which filament resists creep best?</summary>
+	<p>In the cited study, PC showed the highest resistance to creep under load and temperature.</p>
+</details>
+
+<details>
+	<summary>Is PLA good for functional parts in warm environments?</summary>
+	<p>PLA exhibited poor creep resistance; keep it for light-load, room-temperature uses.</p>
+</details>
+
+<details>
+	<summary>Does Nylon fail under creep?</summary>
+	<p>Nylon elongated significantly but did not rupture within the test window; it can drift dimensionally under sustained load/heat.</p>
+</details>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    
+    {
+      "@type": "Question",
+      "name": "Which filament resists creep best?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the cited study, PC showed the highest resistance to creep under load and temperature."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "Is PLA good for functional parts in warm environments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PLA exhibited poor creep resistance; keep it for light-load, room-temperature uses."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "Does Nylon fail under creep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nylon elongated significantly but did not rupture within the test window; it can drift dimensionally under sustained load/heat."
+      }
+    }
+    
+  ]
+}
+</script>
+
+						
+					</div>
+				</section>
+			</div>
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>

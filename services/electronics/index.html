@@ -1,0 +1,809 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Electronics Design — Newcastle NSW | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Electronics Design — Newcastle NSW" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Custom electronics design, PCB development, wiring documentation and small-run prototype assembly in Newcastle, NSW." />
+<meta property="og:description" content="Custom electronics design, PCB development, wiring documentation and small-run prototype assembly in Newcastle, NSW." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/services/electronics/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/services/electronics/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Electronics Design — Newcastle NSW" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-08-04T21:18:51+11:00","description":"Custom electronics design, PCB development, wiring documentation and small-run prototype assembly in Newcastle, NSW.","headline":"Electronics Design — Newcastle NSW","url":"https://www.ryandynamics.com.au/services/electronics/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/services/electronics/hero/render-pcb-03.png">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/services/electronics/hero/render-pcb-03.png">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main id="content">
+			
+
+<div class="wrapper-page">
+	<article class="page service-page service-page--electronics" id="electronics">
+		<header class="service-hero">
+			<div class="service-hero-copy">
+				<h1>Electronics, PCBs and wiring for specialised equipment.</h1>
+				<p class="service-lede">Ryan Dynamics develops custom circuits, printed circuit boards, wiring and harness documentation for equipment, prototypes and one-off systems.</p>
+				
+				<p class="service-support">Work can start with a functional requirement, an existing board, incomplete documentation or a damaged sample.</p>
+				
+				<div class="service-hero-actions">
+					<a href="#wrapper-contact" class="button button-projects">
+						Discuss a project
+					</a>
+					<a href="#service-capabilities" class="button button-secondary">
+						View capabilities
+					</a>
+				</div>
+			</div>
+
+			
+			<figure class="service-hero-media">
+				
+				<picture>
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/services/electronics/hero/render-pcb-03-360-a985b7784.webp 360w, /assets/images/services/electronics/hero/render-pcb-03-400-a985b7784.webp 400w, /assets/images/services/electronics/hero/render-pcb-03-640-a985b7784.webp 640w, /assets/images/services/electronics/hero/render-pcb-03-720-a985b7784.webp 720w, /assets/images/services/electronics/hero/render-pcb-03-800-a985b7784.webp 800w, /assets/images/services/electronics/hero/render-pcb-03-1200-a985b7784.webp 1200w, /assets/images/services/electronics/hero/render-pcb-03-1600-a985b7784.webp 1600w" type="image/webp">
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/services/electronics/hero/render-pcb-03-360-a985b7784.jpg 360w, /assets/images/services/electronics/hero/render-pcb-03-400-a985b7784.jpg 400w, /assets/images/services/electronics/hero/render-pcb-03-640-a985b7784.jpg 640w, /assets/images/services/electronics/hero/render-pcb-03-720-a985b7784.jpg 720w, /assets/images/services/electronics/hero/render-pcb-03-800-a985b7784.jpg 800w, /assets/images/services/electronics/hero/render-pcb-03-1200-a985b7784.jpg 1200w, /assets/images/services/electronics/hero/render-pcb-03-1600-a985b7784.jpg 1600w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/hero/render-pcb-03-800-4aee72648.png" alt="Rendered custom PCBA showing component placement and connection points" width="1982" height="1824">
+</picture>
+
+				
+				<figcaption>Input protection PCBA rendering with dense component placement.</figcaption>
+				
+			</figure>
+			
+		</header>
+
+		<section class="service-section service-fit" aria-labelledby="service-fit-title">
+			<div class="service-section-heading">
+				<h2 id="service-fit-title">When electronics design is suitable</h2>
+				<p>Ryan Dynamics defines the scope around the equipment, interfaces and operating environment. The scope also defines the practical level of testing.</p>
+			</div>
+			<ul class="service-fit-list">
+				
+				<li>A new function requires a custom circuit, PCB, interface or controller.</li>
+				
+				<li>An existing board needs to be documented, reviewed or modified.</li>
+				
+				<li>Connectors, wiring, pinouts or harnesses need definition or reproduction.</li>
+				
+				<li>A prototype requires assembly, bring-up or agreed electrical checks.</li>
+				
+				<li>PCB, wiring and mechanical components need to be integrated as one assembly.</li>
+				
+			</ul>
+		</section>
+
+		<section class="service-section service-capabilities" id="service-capabilities"
+			aria-labelledby="service-capabilities-title">
+			<div class="service-section-heading">
+				<h2 id="service-capabilities-title">Capabilities</h2>
+				<p>Work may cover one part of the electronics or a coordinated board-and-wiring package.</p>
+			</div>
+			<ul class="service-capability-list">
+				
+				<li class="service-capability">
+					<div class="service-capability-heading">
+						<span class="lucide-icon service-capability-icon" aria-hidden="true">
+							<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" />
+</svg>
+
+
+
+						</span>
+						<h3>Circuit and PCB development</h3>
+					</div>
+					<ul>
+						
+							<li>Schematic capture and PCB layout</li>
+						
+							<li>Component selection and bills of materials</li>
+						
+							<li>Agreed manufacturing outputs for outsourced PCB production</li>
+						
+							<li>Documentation and modification of existing boards</li>
+						
+					</ul>
+				</li>
+				
+				<li class="service-capability">
+					<div class="service-capability-heading">
+						<span class="lucide-icon service-capability-icon" aria-hidden="true">
+							<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" />
+</svg>
+
+	
+
+						</span>
+						<h3>Wiring and harnesses</h3>
+					</div>
+					<ul>
+						
+							<li>Wiring, harness, connector and pinout drawings</li>
+						
+							<li>Harness design and component sourcing</li>
+						
+							<li>Prototype and small-run harness assembly</li>
+						
+							<li>Integration of boards, connectors and cabling</li>
+						
+					</ul>
+				</li>
+				
+				<li class="service-capability">
+					<div class="service-capability-heading">
+						<span class="lucide-icon service-capability-icon" aria-hidden="true">
+							<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+
+	
+
+						</span>
+						<h3>Prototypes and checks</h3>
+					</div>
+					<ul>
+						
+							<li>Prototype and small-run PCB assembly</li>
+						
+							<li>PCB bring-up and controlled power-up</li>
+						
+							<li>Visual, continuity, pinout and electrical checks as agreed</li>
+						
+							<li>Functional testing where suitable equipment or a test fixture is available</li>
+						
+					</ul>
+				</li>
+				
+			</ul>
+		</section>
+
+		<section class="service-section service-deliverables"
+			aria-labelledby="service-deliverables-title">
+			<div class="service-section-heading">
+				<h2 id="service-deliverables-title">Possible deliverables</h2>
+				<p>Ryan Dynamics defines the required files, physical assemblies and checks for each project.</p>
+			</div>
+			<div class="service-deliverables-content">
+				<ul>
+					
+						<li>Schematics, PCB layouts, bills of materials and agreed manufacturing files</li>
+					
+						<li>Wiring diagrams, harness drawings, pinout tables and assembly information</li>
+					
+						<li>Documented changes to an existing board or electrical assembly</li>
+					
+						<li>Prototype boards or harnesses where assembly is included in scope</li>
+					
+						<li>Agreed inspection, measurement or functional test results</li>
+					
+				</ul>
+			</div>
+			
+			<p class="service-note service-deliverables-note">An external supplier manufactures the PCBs. Ryan Dynamics reviews compliance, certification, insurance and testing requirements before accepting mains-powered product work. The scope defines the editable and native files.</p>
+			
+		</section>
+
+		
+
+		
+		<section class="service-section service-examples" aria-labelledby="service-examples-title">
+			<div class="service-section-heading">
+				<h2 id="service-examples-title">Electronics examples</h2>
+				<p>Examples include completed harness work and several forms of electronics documentation.</p>
+			</div>
+			<div class="wrapper-photos" data-gallery="electronics">
+	<div class="gallery-grid"><figure class="gallery-item"><a href="/assets/images-src/projects/overnight-connector-harnesses/hero/harnesses-bench.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="0" aria-label="Open image 1: Six completed replacement connector harnesses on a workshop bench"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-320-e757c5222.webp 320w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-480-e757c5222.webp 480w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-640-e757c5222.webp 640w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-320-e757c5222.jpg 320w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-480-e757c5222.jpg 480w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-640-e757c5222.jpg 640w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.jpg" alt="Six completed replacement connector harnesses on a workshop bench" width="1152" height="1536">
+</picture>
+</a><figcaption class="gallery-item-caption">Six replacement harnesses documented and assembled from a damaged sample, then checked before handover.</figcaption></figure><figure class="gallery-item"><a href="/assets/images-src/services/electronics/gallery/draft-harness-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="1" aria-label="Open image 2: Prototype wiring harness drawing with connectors, wire details and pinout information"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-harness-01-320-333abd9e1.webp 320w, /assets/images/services/electronics/gallery/draft-harness-01-480-333abd9e1.webp 480w, /assets/images/services/electronics/gallery/draft-harness-01-640-333abd9e1.webp 640w, /assets/images/services/electronics/gallery/draft-harness-01-800-333abd9e1.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-harness-01-320-333abd9e1.jpg 320w, /assets/images/services/electronics/gallery/draft-harness-01-480-333abd9e1.jpg 480w, /assets/images/services/electronics/gallery/draft-harness-01-640-333abd9e1.jpg 640w, /assets/images/services/electronics/gallery/draft-harness-01-800-333abd9e1.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-harness-01-800-333abd9e1.jpg" alt="Prototype wiring harness drawing with connectors, wire details and pinout information" width="1527" height="1080">
+</picture>
+</a><figcaption class="gallery-item-caption">Prototype harness documentation for an agricultural equipment development project. The wider project did not proceed to production.</figcaption></figure><figure class="gallery-item"><a href="/assets/images-src/services/electronics/gallery/draft-schematic-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="2" aria-label="Open image 3: PCB power-generation schematic with component references and circuit notes"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-schematic-01-320-499c08426.webp 320w, /assets/images/services/electronics/gallery/draft-schematic-01-480-499c08426.webp 480w, /assets/images/services/electronics/gallery/draft-schematic-01-640-499c08426.webp 640w, /assets/images/services/electronics/gallery/draft-schematic-01-800-499c08426.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-schematic-01-320-499c08426.jpg 320w, /assets/images/services/electronics/gallery/draft-schematic-01-480-499c08426.jpg 480w, /assets/images/services/electronics/gallery/draft-schematic-01-640-499c08426.jpg 640w, /assets/images/services/electronics/gallery/draft-schematic-01-800-499c08426.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-schematic-01-800-499c08426.jpg" alt="PCB power-generation schematic with component references and circuit notes" width="1687" height="1189">
+</picture>
+</a><figcaption class="gallery-item-caption">Power-generation section of a PCB schematic.</figcaption></figure><figure class="gallery-item"><a href="/assets/images-src/services/electronics/gallery/draft-pcb-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="3" aria-label="Open image 4: PCB drawing showing board geometry, component placement and reference information"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-pcb-01-320-499c08426.webp 320w, /assets/images/services/electronics/gallery/draft-pcb-01-480-499c08426.webp 480w, /assets/images/services/electronics/gallery/draft-pcb-01-640-499c08426.webp 640w, /assets/images/services/electronics/gallery/draft-pcb-01-800-499c08426.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-pcb-01-320-499c08426.jpg 320w, /assets/images/services/electronics/gallery/draft-pcb-01-480-499c08426.jpg 480w, /assets/images/services/electronics/gallery/draft-pcb-01-640-499c08426.jpg 640w, /assets/images/services/electronics/gallery/draft-pcb-01-800-499c08426.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-pcb-01-800-499c08426.jpg" alt="PCB drawing showing board geometry, component placement and reference information" width="1801" height="1269">
+</picture>
+</a><figcaption class="gallery-item-caption">PCB layout documentation showing board geometry and component placement.</figcaption></figure></div>
+
+	<div class="lightbox" data-gallery-modal role="dialog" aria-modal="true"
+		aria-label="electronics image gallery" hidden>
+		<div class="lightbox-backdrop" data-gallery-close></div>
+
+		<div class="lightbox-shell" tabindex="-1">
+			<div class="lightbox-topbar">
+				<p class="lightbox-counter" data-gallery-counter aria-live="polite"></p>
+				<button class="lightbox-control lightbox-close" type="button" data-gallery-close
+					aria-label="Close image viewer">
+					<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+				</button>
+			</div>
+
+			<button class="lightbox-control lightbox-previous" type="button" data-gallery-prev
+				aria-label="Previous image">
+				<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+</span>
+			</button>
+
+			<div class="lightbox-stage" data-gallery-stage><figure class="lightbox-slide" data-gallery-slide data-gallery-index="0" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-960-83eb8e1a2.webp 960w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-1152-83eb8e1a2.webp 1152w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-960-83eb8e1a2.jpg 960w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-1152-83eb8e1a2.jpg 1152w" type="image/jpeg">
+  <img src="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-83eb8e1a2.jpg" alt="Six completed replacement connector harnesses on a workshop bench" width="1152" height="1536">
+</picture>
+<figcaption>Six replacement harnesses documented and assembled from a damaged sample, then checked before handover.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="1" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/services/electronics/gallery/draft-harness-01-960-b4e90cdfd.webp 960w, /assets/images/services/electronics/gallery/draft-harness-01-1280-b4e90cdfd.webp 1280w, /assets/images/services/electronics/gallery/draft-harness-01-1527-b4e90cdfd.webp 1527w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/services/electronics/gallery/draft-harness-01-960-b4e90cdfd.jpg 960w, /assets/images/services/electronics/gallery/draft-harness-01-1280-b4e90cdfd.jpg 1280w, /assets/images/services/electronics/gallery/draft-harness-01-1527-b4e90cdfd.jpg 1527w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-harness-01-800-b4e90cdfd.jpg" alt="Prototype wiring harness drawing with connectors, wire details and pinout information" width="1527" height="1080">
+</picture>
+<figcaption>Prototype harness documentation for an agricultural equipment development project. The wider project did not proceed to production.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="2" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/services/electronics/gallery/draft-schematic-01-960-8e4a813aa.webp 960w, /assets/images/services/electronics/gallery/draft-schematic-01-1280-8e4a813aa.webp 1280w, /assets/images/services/electronics/gallery/draft-schematic-01-1687-8e4a813aa.webp 1687w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/services/electronics/gallery/draft-schematic-01-960-8e4a813aa.jpg 960w, /assets/images/services/electronics/gallery/draft-schematic-01-1280-8e4a813aa.jpg 1280w, /assets/images/services/electronics/gallery/draft-schematic-01-1687-8e4a813aa.jpg 1687w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-schematic-01-800-8e4a813aa.jpg" alt="PCB power-generation schematic with component references and circuit notes" width="1687" height="1189">
+</picture>
+<figcaption>Power-generation section of a PCB schematic.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="3" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/services/electronics/gallery/draft-pcb-01-960-8e4a813aa.webp 960w, /assets/images/services/electronics/gallery/draft-pcb-01-1280-8e4a813aa.webp 1280w, /assets/images/services/electronics/gallery/draft-pcb-01-1801-8e4a813aa.webp 1801w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/services/electronics/gallery/draft-pcb-01-960-8e4a813aa.jpg 960w, /assets/images/services/electronics/gallery/draft-pcb-01-1280-8e4a813aa.jpg 1280w, /assets/images/services/electronics/gallery/draft-pcb-01-1801-8e4a813aa.jpg 1801w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-pcb-01-800-8e4a813aa.jpg" alt="PCB drawing showing board geometry, component placement and reference information" width="1801" height="1269">
+</picture>
+<figcaption>PCB layout documentation showing board geometry and component placement.</figcaption></figure></div>
+
+			<button class="lightbox-control lightbox-next" type="button" data-gallery-next
+				aria-label="Next image">
+				<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span>
+			</button>
+
+			<div class="lightbox-footer">
+				<p class="lightbox-caption" data-gallery-caption></p>
+				<div class="lightbox-thumbs" aria-label="Image thumbnails"><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="0" aria-label="Show image 1"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-320-e757c5222.webp 320w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-480-e757c5222.webp 480w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-640-e757c5222.webp 640w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-320-e757c5222.jpg 320w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-480-e757c5222.jpg 480w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-640-e757c5222.jpg 640w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.jpg" alt="Six completed replacement connector harnesses on a workshop bench" width="1152" height="1536">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="1" aria-label="Show image 2"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-harness-01-320-333abd9e1.webp 320w, /assets/images/services/electronics/gallery/draft-harness-01-480-333abd9e1.webp 480w, /assets/images/services/electronics/gallery/draft-harness-01-640-333abd9e1.webp 640w, /assets/images/services/electronics/gallery/draft-harness-01-800-333abd9e1.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-harness-01-320-333abd9e1.jpg 320w, /assets/images/services/electronics/gallery/draft-harness-01-480-333abd9e1.jpg 480w, /assets/images/services/electronics/gallery/draft-harness-01-640-333abd9e1.jpg 640w, /assets/images/services/electronics/gallery/draft-harness-01-800-333abd9e1.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-harness-01-800-333abd9e1.jpg" alt="Prototype wiring harness drawing with connectors, wire details and pinout information" width="1527" height="1080">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="2" aria-label="Show image 3"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-schematic-01-320-499c08426.webp 320w, /assets/images/services/electronics/gallery/draft-schematic-01-480-499c08426.webp 480w, /assets/images/services/electronics/gallery/draft-schematic-01-640-499c08426.webp 640w, /assets/images/services/electronics/gallery/draft-schematic-01-800-499c08426.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-schematic-01-320-499c08426.jpg 320w, /assets/images/services/electronics/gallery/draft-schematic-01-480-499c08426.jpg 480w, /assets/images/services/electronics/gallery/draft-schematic-01-640-499c08426.jpg 640w, /assets/images/services/electronics/gallery/draft-schematic-01-800-499c08426.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-schematic-01-800-499c08426.jpg" alt="PCB power-generation schematic with component references and circuit notes" width="1687" height="1189">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="3" aria-label="Show image 4"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-pcb-01-320-499c08426.webp 320w, /assets/images/services/electronics/gallery/draft-pcb-01-480-499c08426.webp 480w, /assets/images/services/electronics/gallery/draft-pcb-01-640-499c08426.webp 640w, /assets/images/services/electronics/gallery/draft-pcb-01-800-499c08426.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/services/electronics/gallery/draft-pcb-01-320-499c08426.jpg 320w, /assets/images/services/electronics/gallery/draft-pcb-01-480-499c08426.jpg 480w, /assets/images/services/electronics/gallery/draft-pcb-01-640-499c08426.jpg 640w, /assets/images/services/electronics/gallery/draft-pcb-01-800-499c08426.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/gallery/draft-pcb-01-800-499c08426.jpg" alt="PCB drawing showing board geometry, component placement and reference information" width="1801" height="1269">
+</picture>
+</button></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+		</section>
+		
+
+		
+		<nav class="service-section service-related" aria-labelledby="related-services-title">
+			<h2 id="related-services-title">Related services</h2>
+			<ul>
+				
+				<li>
+					<a href="/services/drafting/"
+						class="button button-learn">CAD and technical drafting</a>
+				</li>
+				
+				<li>
+					<a href="/services/programming/"
+						class="button button-learn">Embedded firmware</a>
+				</li>
+				
+				<li>
+					<a href="/services/3d-printing/"
+						class="button button-learn">3D printing and prototyping</a>
+				</li>
+				
+			</ul>
+		</nav>
+		
+
+		<section class="service-section service-contact" id="wrapper-contact"
+			aria-labelledby="service-contact-title">
+			<div class="service-section-heading">
+				<h2 id="service-contact-title">Discuss an electronics project</h2>
+				<p>Use the form to describe the equipment, required function and current project stage.</p>
+			</div>
+
+			<!-- _includes/contact_form.html -->
+
+<div class="form-area">
+	<div class="form-text">
+		<form action="https://formspree.io/f/xknzzvvz" method="POST" data-contact-form
+			data-recaptcha-sitekey="6Lf_MkstAAAAAPo44WcvGzZePeO-UaArZMl2BX_h" data-recaptcha-action="submit"
+			data-success-redirect="/thanks/">
+
+			<input type="hidden" name="_subject" value="Ryan Dynamics - New Project Enquiry">
+
+			<input type="hidden" name="Enquiry Context"
+				value="Electronics Service Page - /services/electronics/">
+
+			<input type="hidden" name="g-recaptcha-response" data-recaptcha-token>
+
+			<div class="hp-field" aria-hidden="true">
+				<label for="company_name_field">Leave this field empty</label>
+				<input type="text" id="company_name_field" name="_gotcha" tabindex="-1"
+					autocomplete="off">
+			</div>
+
+			<div class="field">
+				<label for="contact_name" class="label">
+					Name <span class="required-mark">*</span>
+				</label>
+				<input type="text" id="contact_name" name="name" class="input input-required" required
+					pattern=".*\S.*" autocomplete="name" data-save-field
+					aria-describedby="contact_name_error">
+				<p class="field-error" id="contact_name_error" data-field-error></p>
+			</div>
+
+			<div class="field">
+				<label for="contact_email" class="label">
+					Email <span class="required-mark">*</span>
+				</label>
+				<input type="email" id="contact_email" name="_replyto" class="input input-required"
+					required autocomplete="email" inputmode="email" data-save-field
+					aria-describedby="contact_email_error">
+				<p class="field-error" id="contact_email_error" data-field-error></p>
+			</div>
+
+			<div class="form-row">
+				<div class="field">
+					<label for="contact_project_type" class="label">
+						Project type <span class="required-mark">*</span>
+					</label>
+
+					<select id="contact_project_type" name="project_type"
+						class="input input-required" required data-save-field
+						aria-describedby="contact_project_type_error">
+
+						<option value="" >
+							Select project type
+						</option>
+
+						<option value="Electronics Design" selected>
+							Electronics design
+						</option>
+
+						<option value="Embedded & Control" >
+							Embedded firmware
+						</option>
+
+						<option value="Industrial Design" >
+							CAD and technical drafting
+						</option>
+
+						<option value="Additive Manufacturing" >
+							3D printing and prototyping
+						</option>
+
+						<option value="Multi-disciplinary" >
+							Multi-disciplinary
+						</option>
+
+						<option value="Not Sure" >
+							Not sure
+						</option>
+
+					</select>
+					<p class="field-error" id="contact_project_type_error" data-field-error></p>
+				</div>
+
+				<div class="field">
+					<label for="contact_project_stage" class="label">
+						Project stage
+						<span class="optional-mark">(optional)</span>
+					</label>
+
+					<select id="contact_project_stage" name="project_stage"
+						class="input input-optional" data-save-field>
+
+						<option value="" selected>
+							Select project stage
+						</option>
+
+						<option value="Idea / Concept">
+							Idea or concept
+						</option>
+
+						<option value="Existing problem to solve">
+							Existing problem to solve
+						</option>
+
+						<option value="Early Prototype">
+							Early prototype
+						</option>
+
+						<option value="Refinement for manufacture">
+							Refinement for manufacture
+						</option>
+
+					</select>
+				</div>
+			</div>
+
+			<div class="fieldtext">
+				<label for="contact_message" class="label">
+					Project summary <span class="required-mark">*</span>
+				</label>
+
+				
+				
+				<textarea id="contact_message" name="message" class="input-required" rows="10" required
+					minlength="20" data-save-field aria-describedby="contact_message_error contact_message_count"
+					placeholder="What equipment, board or electrical assembly are you working with, and what needs to change?
+
+Useful details include photographs, existing schematics or board files, supply voltage, signals, interfaces, connectors, quantity, size constraints and expected checks or handover files."></textarea>
+				<div class="field-meta">
+					<p class="field-error" id="contact_message_error" data-field-error></p>
+					<p class="field-count" id="contact_message_count" data-character-count="contact_message"></p>
+				</div>
+			</div>
+
+			
+			<button class="button form-button-contact" type="submit" data-submit-label="Send enquiry">
+				Send enquiry
+			</button>
+
+			<p class="form-collection-notice">
+				We will use your details to respond to your enquiry. Do not include sensitive
+				personal information. See our
+				<a href="/privacy/">Privacy Policy</a>. This site is protected by
+				reCAPTCHA and the Google
+				<a href="https://policies.google.com/privacy" target="_blank"
+					rel="noopener noreferrer">Privacy Policy</a> and
+				<a href="https://policies.google.com/terms" target="_blank"
+					rel="noopener noreferrer">Terms of Service</a> apply.
+			</p>
+
+			<p class="form-status" data-form-status aria-live="polite"></p>
+
+		</form>
+	</div>
+</div>
+
+		</section>
+	</article>
+</div>
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Electronics design",
+  "url": "https://www.ryandynamics.com.au/services/electronics/",
+  
+  "description": "Custom electronics design, PCB development, wiring documentation and prototype assembly for equipment and specialised applications.",
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  "provider": { "@id": "https://www.ryandynamics.com.au#org" }
+}
+</script>
+
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>

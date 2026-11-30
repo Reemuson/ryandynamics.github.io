@@ -1,0 +1,645 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Electronics, Embedded Firmware, CAD &amp; Prototyping — Newcastle NSW | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Electronics, Embedded Firmware, CAD &amp; Prototyping — Newcastle NSW" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Electronics design, embedded firmware, CAD documentation and functional prototyping services in Newcastle, NSW." />
+<meta property="og:description" content="Electronics design, embedded firmware, CAD documentation and functional prototyping services in Newcastle, NSW." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Electronics, Embedded Firmware, CAD &amp; Prototyping — Newcastle NSW" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","dateModified":"2026-08-04T21:55:00+11:00","description":"Electronics design, embedded firmware, CAD documentation and functional prototyping services in Newcastle, NSW.","headline":"Electronics, Embedded Firmware, CAD &amp; Prototyping — Newcastle NSW","name":"Ryan Dynamics","url":"https://www.ryandynamics.com.au/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main id="content">
+			<div class="wrapper-page">
+	<section class="page about" id="about">
+		<div class="wrapper-hero">
+			<div class="box-1">
+				<h1 class="hero-title">
+					Electronics, embedded firmware, CAD and prototyping for real-world equipment.
+				</h1>
+
+				<div class="wrapper-hero-paragraph">
+					<p>
+						Ryan Dynamics develops custom electronics, embedded firmware, CAD
+						documentation and functional prototypes. These services support equipment,
+						one-off systems and specialised applications in Newcastle, NSW.
+					</p>
+				</div>
+
+				<div class="hero-cta">
+					<a href="/projects-and-insights/"
+						class="button button-projects">
+						View recent work
+					</a>
+					<a href="#wrapper-contact"
+						class="button button-secondary">
+						Discuss a project
+					</a>
+				</div>
+			</div>
+
+			<div class="box-2">
+				<figure class="hero-figure">
+					<a href="/services/electronics/">
+						
+						<picture>
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/services/electronics/hero/render-pcb-02-360-a985b7784.webp 360w, /assets/images/services/electronics/hero/render-pcb-02-400-a985b7784.webp 400w, /assets/images/services/electronics/hero/render-pcb-02-640-a985b7784.webp 640w, /assets/images/services/electronics/hero/render-pcb-02-720-a985b7784.webp 720w, /assets/images/services/electronics/hero/render-pcb-02-800-a985b7784.webp 800w, /assets/images/services/electronics/hero/render-pcb-02-1200-a985b7784.webp 1200w, /assets/images/services/electronics/hero/render-pcb-02-1600-a985b7784.webp 1600w" type="image/webp">
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/services/electronics/hero/render-pcb-02-360-a985b7784.jpg 360w, /assets/images/services/electronics/hero/render-pcb-02-400-a985b7784.jpg 400w, /assets/images/services/electronics/hero/render-pcb-02-640-a985b7784.jpg 640w, /assets/images/services/electronics/hero/render-pcb-02-720-a985b7784.jpg 720w, /assets/images/services/electronics/hero/render-pcb-02-800-a985b7784.jpg 800w, /assets/images/services/electronics/hero/render-pcb-02-1200-a985b7784.jpg 1200w, /assets/images/services/electronics/hero/render-pcb-02-1600-a985b7784.jpg 1600w" type="image/jpeg">
+  <img src="/assets/images/services/electronics/hero/render-pcb-02-800-4aee72648.png" alt="PCB render showing labelled test points, connectors and protection circuitry" width="1865" height="1242">
+</picture>
+
+					</a>
+					<figcaption class="hero-caption">
+						PCB design for an infrared-to-USB interface.
+					</figcaption>
+				</figure>
+			</div>
+		</div><!--/wrapper-hero-->
+
+		<section class="home-section wrapper-problems" aria-labelledby="problems-title">
+			<div class="section-intro">
+				<h2 id="problems-title">Problems Ryan Dynamics can help solve</h2>
+				<p>
+					Some projects start with a detailed specification. Others start with a damaged
+					part, incomplete documentation or equipment that needs a new function.
+				</p>
+			</div>
+
+			<ul class="problem-list">
+				<li>An obsolete or damaged electronic, wiring or mechanical component needs a replacement.</li>
+				<li>Existing equipment needs a custom interface, controller, sensor or adaptor.</li>
+				<li>A concept needs electronics, firmware, CAD documentation or a functional prototype.</li>
+				<li>A physical component needs measurement, documentation, reproduction or modification.</li>
+				<li>Electronic, wiring and mechanical components must operate together as a complete assembly.</li>
+			</ul>
+		</section>
+
+		<section class="home-section wrapper-selected-work" id="selected-work"
+			aria-labelledby="selected-work-title">
+			<h2 id="selected-work-title">Selected work</h2>
+			<ul class="selected-work-list">
+				<li class="selected-work-item">
+					<figure class="selected-work-media">
+						<a href="/project/overnight-connector-harnesses/">
+							
+							<picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-320-e757c5222.webp 320w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-480-e757c5222.webp 480w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-640-e757c5222.webp 640w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-320-e757c5222.jpg 320w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-480-e757c5222.jpg 480w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-640-e757c5222.jpg 640w, /assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/overnight-connector-harnesses/hero/harnesses-bench-800-e757c5222.jpg" alt="six completed replacement connector harnesses on a workshop bench" width="1152" height="1536">
+</picture>
+
+						</a>
+					</figure>
+					<div class="selected-work-copy">
+						<h3>Replacement harnesses assembled from a damaged sample</h3>
+						<p>
+							A client in the geophysical survey industry needed six replacement
+							connector harnesses for a mobile charging station. Ryan Dynamics
+							documented, assembled and electrically checked the harnesses from a
+							damaged sample overnight. The client confirmed that all replacements
+							operated correctly.
+						</p>
+						<a href="/project/overnight-connector-harnesses/"
+							class="button button-secondary">
+							View project
+						</a>
+					</div>
+				</li>
+			</ul>
+		</section>
+
+		<section class="home-section wrapper-benefits" id="capabilities"
+			aria-labelledby="capabilities-title">
+			<h2 id="capabilities-title">Capabilities</h2>
+
+			<ul class="service-list">
+				<li class="service-card">
+					<div class="service-head">
+						<span class="lucide-icon service-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" />
+</svg>
+</span>
+						<h3>Electronics design</h3>
+					</div>
+					<ul class="service-points">
+						<li>Schematics and custom PCB design</li>
+						<li>Power, sensing and protection</li>
+						<li>Connectors, wiring and harness integration</li>
+					</ul>
+					<a href="/services/electronics/"
+						class="button button-learn service-link">
+						Electronics design
+					</a>
+				</li>
+
+				<li class="service-card">
+					<div class="service-head">
+						<span class="lucide-icon service-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</svg>
+</span>
+						<h3>Embedded firmware</h3>
+					</div>
+					<ul class="service-points">
+						<li>Embedded firmware development</li>
+						<li>Sensor, actuator and control integration</li>
+						<li>Test, automation and development tools</li>
+					</ul>
+					<a href="/services/programming/"
+						class="button button-learn service-link">
+						Embedded firmware
+					</a>
+				</li>
+
+				<li class="service-card">
+					<div class="service-head">
+						<span class="lucide-icon service-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+</svg>
+</span>
+						<h3>CAD and technical drafting</h3>
+					</div>
+					<ul class="service-points">
+						<li>CAD models and technical drawings</li>
+						<li>Reverse engineering and technical documentation</li>
+						<li>Component and assembly design</li>
+					</ul>
+					<a href="/services/drafting/"
+						class="button button-learn service-link">
+						CAD and technical drafting
+					</a>
+				</li>
+
+				<li class="service-card">
+					<div class="service-head">
+						<span class="lucide-icon service-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+</svg>
+</span>
+						<h3>3D printing and prototyping</h3>
+					</div>
+					<ul class="service-points">
+						<li>Functional prototypes and enclosures</li>
+						<li>Short-run printed components</li>
+						<li>Material selection and design refinement</li>
+					</ul>
+					<a href="/services/3d-printing/"
+						class="button button-learn service-link">
+						3D printing and prototyping
+					</a>
+				</li>
+			</ul>
+		</section><!--/wrapper-benefits-->
+
+		
+
+		<div id="wrapper-contact">
+			<h2>Discuss a project</h2>
+			<p class="contact-intro">
+				Use the form below to discuss a project, damaged component or incomplete design.
+				You do not need a complete specification for an initial enquiry.
+			</p>
+
+			<!-- _includes/contact_form.html -->
+
+<div class="form-area">
+	<div class="form-text">
+		<form action="https://formspree.io/f/xknzzvvz" method="POST" data-contact-form
+			data-recaptcha-sitekey="6Lf_MkstAAAAAPo44WcvGzZePeO-UaArZMl2BX_h" data-recaptcha-action="submit"
+			data-success-redirect="/thanks/">
+
+			<input type="hidden" name="_subject" value="Ryan Dynamics - New Project Enquiry">
+
+			<input type="hidden" name="Enquiry Context"
+				value="Home Page - /">
+
+			<input type="hidden" name="g-recaptcha-response" data-recaptcha-token>
+
+			<div class="hp-field" aria-hidden="true">
+				<label for="company_name_field">Leave this field empty</label>
+				<input type="text" id="company_name_field" name="_gotcha" tabindex="-1"
+					autocomplete="off">
+			</div>
+
+			<div class="field">
+				<label for="contact_name" class="label">
+					Name <span class="required-mark">*</span>
+				</label>
+				<input type="text" id="contact_name" name="name" class="input input-required" required
+					pattern=".*\S.*" autocomplete="name" data-save-field
+					aria-describedby="contact_name_error">
+				<p class="field-error" id="contact_name_error" data-field-error></p>
+			</div>
+
+			<div class="field">
+				<label for="contact_email" class="label">
+					Email <span class="required-mark">*</span>
+				</label>
+				<input type="email" id="contact_email" name="_replyto" class="input input-required"
+					required autocomplete="email" inputmode="email" data-save-field
+					aria-describedby="contact_email_error">
+				<p class="field-error" id="contact_email_error" data-field-error></p>
+			</div>
+
+			<div class="form-row">
+				<div class="field">
+					<label for="contact_project_type" class="label">
+						Project type <span class="required-mark">*</span>
+					</label>
+
+					<select id="contact_project_type" name="project_type"
+						class="input input-required" required data-save-field
+						aria-describedby="contact_project_type_error">
+
+						<option value="" >
+							Select project type
+						</option>
+
+						<option value="Electronics Design" >
+							Electronics design
+						</option>
+
+						<option value="Embedded & Control" >
+							Embedded firmware
+						</option>
+
+						<option value="Industrial Design" >
+							CAD and technical drafting
+						</option>
+
+						<option value="Additive Manufacturing" >
+							3D printing and prototyping
+						</option>
+
+						<option value="Multi-disciplinary" >
+							Multi-disciplinary
+						</option>
+
+						<option value="Not Sure" >
+							Not sure
+						</option>
+
+					</select>
+					<p class="field-error" id="contact_project_type_error" data-field-error></p>
+				</div>
+
+				<div class="field">
+					<label for="contact_project_stage" class="label">
+						Project stage
+						<span class="optional-mark">(optional)</span>
+					</label>
+
+					<select id="contact_project_stage" name="project_stage"
+						class="input input-optional" data-save-field>
+
+						<option value="" selected>
+							Select project stage
+						</option>
+
+						<option value="Idea / Concept">
+							Idea or concept
+						</option>
+
+						<option value="Existing problem to solve">
+							Existing problem to solve
+						</option>
+
+						<option value="Early Prototype">
+							Early prototype
+						</option>
+
+						<option value="Refinement for manufacture">
+							Refinement for manufacture
+						</option>
+
+					</select>
+				</div>
+			</div>
+
+			<div class="fieldtext">
+				<label for="contact_message" class="label">
+					Project summary <span class="required-mark">*</span>
+				</label>
+
+				
+				
+				<textarea id="contact_message" name="message" class="input-required" rows="10" required
+					minlength="20" data-save-field aria-describedby="contact_message_error contact_message_count"
+					placeholder="What are you building, what is failing and what result do you need?
+
+Useful details include photographs, measurements, part numbers, power, signals, materials, quantity, environment or deadline constraints."></textarea>
+				<div class="field-meta">
+					<p class="field-error" id="contact_message_error" data-field-error></p>
+					<p class="field-count" id="contact_message_count" data-character-count="contact_message"></p>
+				</div>
+			</div>
+
+			
+			<button class="button form-button-contact" type="submit" data-submit-label="Send enquiry">
+				Send enquiry
+			</button>
+
+			<p class="form-collection-notice">
+				We will use your details to respond to your enquiry. Do not include sensitive
+				personal information. See our
+				<a href="/privacy/">Privacy Policy</a>. This site is protected by
+				reCAPTCHA and the Google
+				<a href="https://policies.google.com/privacy" target="_blank"
+					rel="noopener noreferrer">Privacy Policy</a> and
+				<a href="https://policies.google.com/terms" target="_blank"
+					rel="noopener noreferrer">Terms of Service</a> apply.
+			</p>
+
+			<p class="form-status" data-form-status aria-live="polite"></p>
+
+		</form>
+	</div>
+</div>
+
+		</div><!--/wrapper-contact-->
+	</section>
+</div><!--/wrapper-page-->
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>

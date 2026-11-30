@@ -1,0 +1,647 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Embedded Firmware — Newcastle NSW | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Embedded Firmware — Newcastle NSW" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Embedded C firmware, hardware bring-up and peripheral integration for electronics and prototype development in Newcastle, NSW." />
+<meta property="og:description" content="Embedded C firmware, hardware bring-up and peripheral integration for electronics and prototype development in Newcastle, NSW." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/services/programming/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/services/programming/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Embedded Firmware — Newcastle NSW" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-08-04T21:18:51+11:00","description":"Embedded C firmware, hardware bring-up and peripheral integration for electronics and prototype development in Newcastle, NSW.","headline":"Embedded Firmware — Newcastle NSW","url":"https://www.ryandynamics.com.au/services/programming/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main id="content">
+			
+
+<div class="wrapper-page">
+	<article class="page service-page service-page--programming" id="programming">
+		<header class="service-hero service-hero--text-only">
+			<div class="service-hero-copy">
+				<h1>Firmware that connects hardware, interfaces and control logic.</h1>
+				<p class="service-lede">Ryan Dynamics develops embedded C firmware for hardware bring-up, peripheral integration, user interfaces, control logic, diagnostics and development tools.</p>
+				
+				<p class="service-support">Ryan Dynamics usually develops firmware as part of electronics and prototype development. Ryan Dynamics reviews standalone work case by case.</p>
+				
+				<div class="service-hero-actions">
+					<a href="#wrapper-contact" class="button button-projects">
+						Discuss a project
+					</a>
+					<a href="#service-capabilities" class="button button-secondary">
+						View capabilities
+					</a>
+				</div>
+			</div>
+
+			
+		</header>
+
+		<section class="service-section service-fit" aria-labelledby="service-fit-title">
+			<div class="service-section-heading">
+				<h2 id="service-fit-title">When embedded firmware is suitable</h2>
+				<p>A project needs an identified hardware platform and defined behaviour. It also needs enough system access to develop and test the firmware.</p>
+			</div>
+			<ul class="service-fit-list">
+				
+				<li>A prototype board needs initial firmware and peripheral bring-up.</li>
+				
+				<li>Sensors, actuators or communications interfaces need to be integrated.</li>
+				
+				<li>Existing firmware needs a defined diagnostic or test utility.</li>
+				
+				<li>A hardware prototype needs control logic or a local user interface.</li>
+				
+				<li>Firmware and electronics need to be developed together around an agreed test setup.</li>
+				
+			</ul>
+		</section>
+
+		<section class="service-section service-capabilities" id="service-capabilities"
+			aria-labelledby="service-capabilities-title">
+			<div class="service-section-heading">
+				<h2 id="service-capabilities-title">Capabilities</h2>
+				<p>Ryan Dynamics limits the scope to the hardware, interfaces and testable evidence.</p>
+			</div>
+			<ul class="service-capability-list">
+				
+				<li class="service-capability">
+					<div class="service-capability-heading">
+						<span class="lucide-icon service-capability-icon" aria-hidden="true">
+							<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" />
+</svg>
+
+	
+
+						</span>
+						<h3>Embedded C development</h3>
+					</div>
+					<ul>
+						
+							<li>STM32, RP2040 and ESP32 platforms</li>
+						
+							<li>Hardware bring-up and peripheral configuration</li>
+						
+							<li>Control logic and local user interfaces</li>
+						
+							<li>Diagnostics and development utilities</li>
+						
+					</ul>
+				</li>
+				
+				<li class="service-capability">
+					<div class="service-capability-heading">
+						<span class="lucide-icon service-capability-icon" aria-hidden="true">
+							<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+
+	
+
+						</span>
+						<h3>Hardware integration</h3>
+					</div>
+					<ul>
+						
+							<li>UART, I²C, CAN, USB and BLE interfaces</li>
+						
+							<li>Sensor and actuator integration</li>
+						
+							<li>Board-level debugging alongside electronics development</li>
+						
+							<li>Interface behaviour defined around the connected equipment</li>
+						
+					</ul>
+				</li>
+				
+				<li class="service-capability">
+					<div class="service-capability-heading">
+						<span class="lucide-icon service-capability-icon" aria-hidden="true">
+							<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+</svg>
+
+	
+
+						</span>
+						<h3>Test and handover</h3>
+					</div>
+					<ul>
+						
+							<li>Repeatable bring-up and diagnostic procedures</li>
+						
+							<li>Source code and build instructions</li>
+						
+							<li>Basic interface documentation</li>
+						
+							<li>Testing against agreed functions and available hardware</li>
+						
+					</ul>
+				</li>
+				
+			</ul>
+		</section>
+
+		<section class="service-section service-deliverables"
+			aria-labelledby="service-deliverables-title">
+			<div class="service-section-heading">
+				<h2 id="service-deliverables-title">Possible deliverables</h2>
+				<p>Ryan Dynamics matches the firmware handover to the project stage and hardware available for testing.</p>
+			</div>
+			<div class="service-deliverables-content">
+				<ul>
+					
+						<li>Embedded C source code for the agreed hardware platform</li>
+					
+						<li>Project files and practical build instructions</li>
+					
+						<li>Basic interface, configuration and bring-up documentation</li>
+					
+						<li>Diagnostic or test utilities where included in scope</li>
+					
+						<li>A summary of the functions exercised during development</li>
+					
+				</ul>
+			</div>
+			
+			<p class="service-note service-deliverables-note">The client and Ryan Dynamics agree on editable files, repository structure and handover requirements before work starts. Firmware testing uses only the hardware, fixtures and operating conditions available for the project.</p>
+			
+		</section>
+
+		
+
+		
+
+		
+		<nav class="service-section service-related" aria-labelledby="related-services-title">
+			<h2 id="related-services-title">Related services</h2>
+			<ul>
+				
+				<li>
+					<a href="/services/electronics/"
+						class="button button-learn">Electronics design</a>
+				</li>
+				
+				<li>
+					<a href="/services/3d-printing/"
+						class="button button-learn">3D printing and prototyping</a>
+				</li>
+				
+			</ul>
+		</nav>
+		
+
+		<section class="service-section service-contact" id="wrapper-contact"
+			aria-labelledby="service-contact-title">
+			<div class="service-section-heading">
+				<h2 id="service-contact-title">Discuss an embedded firmware project</h2>
+				<p>Use the form to outline the hardware and the behaviour the firmware needs to provide.</p>
+			</div>
+
+			<!-- _includes/contact_form.html -->
+
+<div class="form-area">
+	<div class="form-text">
+		<form action="https://formspree.io/f/xknzzvvz" method="POST" data-contact-form
+			data-recaptcha-sitekey="6Lf_MkstAAAAAPo44WcvGzZePeO-UaArZMl2BX_h" data-recaptcha-action="submit"
+			data-success-redirect="/thanks/">
+
+			<input type="hidden" name="_subject" value="Ryan Dynamics - New Project Enquiry">
+
+			<input type="hidden" name="Enquiry Context"
+				value="Programming Service Page - /services/programming/">
+
+			<input type="hidden" name="g-recaptcha-response" data-recaptcha-token>
+
+			<div class="hp-field" aria-hidden="true">
+				<label for="company_name_field">Leave this field empty</label>
+				<input type="text" id="company_name_field" name="_gotcha" tabindex="-1"
+					autocomplete="off">
+			</div>
+
+			<div class="field">
+				<label for="contact_name" class="label">
+					Name <span class="required-mark">*</span>
+				</label>
+				<input type="text" id="contact_name" name="name" class="input input-required" required
+					pattern=".*\S.*" autocomplete="name" data-save-field
+					aria-describedby="contact_name_error">
+				<p class="field-error" id="contact_name_error" data-field-error></p>
+			</div>
+
+			<div class="field">
+				<label for="contact_email" class="label">
+					Email <span class="required-mark">*</span>
+				</label>
+				<input type="email" id="contact_email" name="_replyto" class="input input-required"
+					required autocomplete="email" inputmode="email" data-save-field
+					aria-describedby="contact_email_error">
+				<p class="field-error" id="contact_email_error" data-field-error></p>
+			</div>
+
+			<div class="form-row">
+				<div class="field">
+					<label for="contact_project_type" class="label">
+						Project type <span class="required-mark">*</span>
+					</label>
+
+					<select id="contact_project_type" name="project_type"
+						class="input input-required" required data-save-field
+						aria-describedby="contact_project_type_error">
+
+						<option value="" >
+							Select project type
+						</option>
+
+						<option value="Electronics Design" >
+							Electronics design
+						</option>
+
+						<option value="Embedded & Control" selected>
+							Embedded firmware
+						</option>
+
+						<option value="Industrial Design" >
+							CAD and technical drafting
+						</option>
+
+						<option value="Additive Manufacturing" >
+							3D printing and prototyping
+						</option>
+
+						<option value="Multi-disciplinary" >
+							Multi-disciplinary
+						</option>
+
+						<option value="Not Sure" >
+							Not sure
+						</option>
+
+					</select>
+					<p class="field-error" id="contact_project_type_error" data-field-error></p>
+				</div>
+
+				<div class="field">
+					<label for="contact_project_stage" class="label">
+						Project stage
+						<span class="optional-mark">(optional)</span>
+					</label>
+
+					<select id="contact_project_stage" name="project_stage"
+						class="input input-optional" data-save-field>
+
+						<option value="" selected>
+							Select project stage
+						</option>
+
+						<option value="Idea / Concept">
+							Idea or concept
+						</option>
+
+						<option value="Existing problem to solve">
+							Existing problem to solve
+						</option>
+
+						<option value="Early Prototype">
+							Early prototype
+						</option>
+
+						<option value="Refinement for manufacture">
+							Refinement for manufacture
+						</option>
+
+					</select>
+				</div>
+			</div>
+
+			<div class="fieldtext">
+				<label for="contact_message" class="label">
+					Project summary <span class="required-mark">*</span>
+				</label>
+
+				
+				
+				<textarea id="contact_message" name="message" class="input-required" rows="10" required
+					minlength="20" data-save-field aria-describedby="contact_message_error contact_message_count"
+					placeholder="What hardware are you working with, and what behaviour does the firmware need to provide?
+
+Useful details include the processor or development board, schematic, existing source code and toolchain, required peripherals or interfaces, available test hardware and expected result."></textarea>
+				<div class="field-meta">
+					<p class="field-error" id="contact_message_error" data-field-error></p>
+					<p class="field-count" id="contact_message_count" data-character-count="contact_message"></p>
+				</div>
+			</div>
+
+			
+			<button class="button form-button-contact" type="submit" data-submit-label="Send enquiry">
+				Send enquiry
+			</button>
+
+			<p class="form-collection-notice">
+				We will use your details to respond to your enquiry. Do not include sensitive
+				personal information. See our
+				<a href="/privacy/">Privacy Policy</a>. This site is protected by
+				reCAPTCHA and the Google
+				<a href="https://policies.google.com/privacy" target="_blank"
+					rel="noopener noreferrer">Privacy Policy</a> and
+				<a href="https://policies.google.com/terms" target="_blank"
+					rel="noopener noreferrer">Terms of Service</a> apply.
+			</p>
+
+			<p class="form-status" data-form-status aria-live="polite"></p>
+
+		</form>
+	</div>
+</div>
+
+		</section>
+	</article>
+</div>
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Embedded firmware",
+  "url": "https://www.ryandynamics.com.au/services/programming/",
+  
+  "description": "Embedded C firmware, hardware bring-up and peripheral integration provided primarily alongside electronics and prototype development.",
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  "provider": { "@id": "https://www.ryandynamics.com.au#org" }
+}
+</script>
+
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,902 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Aquilawire VS.807 | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Aquilawire VS.807" />
+<meta name="author" content="Ryan H" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Step-by-step CoreXZ conversion of the Voxelab Aquila, including motion system changes, Stealthburner integration, probing/auto-Z, and measured results." />
+<meta property="og:description" content="Step-by-step CoreXZ conversion of the Voxelab Aquila, including motion system changes, Stealthburner integration, probing/auto-Z, and measured results." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/project/aquilawire/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/project/aquilawire/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-09-10T00:00:00+11:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Aquilawire VS.807" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Ryan H"},"dateModified":"2025-10-05T00:00:00+11:00","datePublished":"2023-09-10T00:00:00+11:00","description":"Step-by-step CoreXZ conversion of the Voxelab Aquila, including motion system changes, Stealthburner integration, probing/auto-Z, and measured results.","headline":"Aquilawire VS.807","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ryandynamics.com.au/project/aquilawire/"},"url":"https://www.ryandynamics.com.au/project/aquilawire/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/projects/aquilawire/gallery/printhead-front-01.jpg">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/projects/aquilawire/gallery/printhead-front-01.jpg">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main>
+						<div class="wrapper-page">
+				<section class="page project" id="entry">
+					
+					<header class="entry-header">
+						<div class="entry-header-copy">
+							<h1>Aquilawire VS.807</h1>
+							
+							<p class="page-deck">Voxelab Aquila X2 converted to a CoreXZ motion platform</p>
+							
+							<div class="page-meta">
+								<span>Ryan H</span>
+								<span>2023-9-10</span>
+								
+								
+								<a href="/projects-and-insights/?tag=3d-printing">
+3D Printing
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=printer-modification">
+Printer Modification
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=klipper">
+Klipper
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=corexz">
+CoreXZ
+
+</a>
+								
+								
+							</div>
+						</div>
+						
+						<figure class="entry-hero-media">
+							
+							
+							
+							
+							<picture>
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-360-0767d8d73.webp 360w, /assets/images/projects/aquilawire/gallery/printhead-front-01-400-0767d8d73.webp 400w, /assets/images/projects/aquilawire/gallery/printhead-front-01-640-0767d8d73.webp 640w, /assets/images/projects/aquilawire/gallery/printhead-front-01-720-0767d8d73.webp 720w, /assets/images/projects/aquilawire/gallery/printhead-front-01-800-0767d8d73.webp 800w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1200-0767d8d73.webp 1200w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1536-0767d8d73.webp 1536w" type="image/webp">
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-360-0767d8d73.jpg 360w, /assets/images/projects/aquilawire/gallery/printhead-front-01-400-0767d8d73.jpg 400w, /assets/images/projects/aquilawire/gallery/printhead-front-01-640-0767d8d73.jpg 640w, /assets/images/projects/aquilawire/gallery/printhead-front-01-720-0767d8d73.jpg 720w, /assets/images/projects/aquilawire/gallery/printhead-front-01-800-0767d8d73.jpg 800w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1200-0767d8d73.jpg 1200w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1536-0767d8d73.jpg 1536w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printhead-front-01-800-0767d8d73.jpg" alt="Print head" width="1536" height="2048">
+</picture>
+
+							
+							
+							<figcaption>Stealthburner print head.</figcaption>
+							
+						</figure>
+						
+					</header>
+
+					<div class="entry-body">
+						
+						<p class="entry-tldr">
+							<strong>TL;DR:</strong> An Aquila X2 was converted to a CoreXZ platform to remove Z lead-screw artefacts, add linear rails, and support a modern toolhead/probing stack. The result was higher usable speed, cleaner motion, and more repeatable first layers.
+						</p>
+						
+						
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Problem</h2>
+
+<p>The stock bed-slinger had enough frame value to reuse, but the Z mechanics and ringing limited surface quality and throughput. The target was improved rigidity, repeatability, and serviceability without replacing the entire platform.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Constraints &amp; goals</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>Reuse the frame where sensible:</strong> keep overall footprint and salvage value.</li>
+	
+	<li><strong>Mechanical rigidity:</strong> linear rails, CoreXZ kinematics, tidier belt paths.</li>
+	
+	<li><strong>Modern toolhead:</strong> Stealthburner + CW2 for clean wiring and cooling.</li>
+	
+	<li><strong>Probing &amp; auto Z:</strong> hardware-repeatable Z offset and reliable mesh.</li>
+	
+	<li><strong>Parts availability:</strong> off-the-shelf fasteners/electronics here in AU.</li>
+	
+	<li><strong>Serviceability:</strong> sane electronics layout, labelled harnesses, laced cabling.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Solution overview</h2>
+
+<p>I followed the excellent <a href="https://github.com/boubounokefalos/Ender_SW" target="_blank" rel="noopener">Ender_SW</a> approach for CoreXZ on an Ender/Aquila frame, then adapted the toolhead and probing to my needs. Linear rails handle X/Z, CoreXZ removes the typical lead-screw Z-wobble failure mode, and a Stealthburner + CW2 gives consistent part cooling and plug-in hotend options. For probing, I landed on <a href="https://github.com/jlas1/Klicky-Probe" target="_blank" rel="noopener">KlickyPCB</a> after testing alternatives, paired with Klipper macros for automatic nozzle offset.</p>
+
+
+
+
+
+
+<div class="table-scroll">
+	<table class="table--compact">
+		<thead>
+			<tr>
+				
+				<th>Subsystem</th>
+				
+				<th>Choice</th>
+				
+				<th>Rationale</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr>
+				
+				
+				<td>Kinematics</td>
+				
+				<td>CoreXZ (Switchwire-style)</td>
+				
+				<td>Removes Z lead-screw artefacts; compact moving mass</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Motion</td>
+				
+				<td>Linear rails on X/Z</td>
+				
+				<td>Rigidity and repeatable alignment</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Toolhead</td>
+				
+				<td>Stealthburner + CW2</td>
+				
+				<td>Clean wiring, strong part cooling, modularity</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Hotend</td>
+				
+				<td>Dragon UHF + CHT Volcano</td>
+				
+				<td>High flow for speed with larger layers</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Probe</td>
+				
+				<td>KlickyPCB (servo mount)</td>
+				
+				<td>Repeatable, serviceable, proven in community</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Controller</td>
+				
+				<td>BTT SKR Mini E3 V3.0</td>
+				
+				<td>Quiet drivers, common pinout, Klipper-friendly</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Host</td>
+				
+				<td>Raspberry Pi 4 (8 GB)</td>
+				
+				<td>Klipper + Mainsail/Fluidd headroom</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>UI</td>
+				
+				<td>CYD screen in custom case</td>
+				
+				<td>Local controls and status at a glance</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Wiring</td>
+				
+				<td>Laced harnesses, labelled</td>
+				
+				<td>Serviceability and noise control</td>
+				
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Build notes</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>Frame reuse:</strong> the Aquila/Ender extrusion set is a reasonable donor once squared; CoreXZ brackets take care of the heavy lifting.</li>
+	
+	<li><strong>Rails &amp; alignment:</strong> tram the rails to the gantry carefully; backlash here shows up as ripples.</li>
+	
+	<li><strong>Probe path:</strong> KlickyPCB gave better repeatability for me than early KlickyNG prints; servo mount keeps the mechanism simple.</li>
+	
+	<li><strong>Auto-Z offset:</strong> Klipper macros measure nozzle-to-probe offset per swap; no feeler gauge required.</li>
+	
+	<li><strong>Electronics bay:</strong> give cables strain relief and route stepper pairs away from signal lines; label everything.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Printer performance</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>External walls:</strong> 300 mm/s @ 10000 mm/s^2</li>
+	
+	<li><strong>Travel:</strong> 400 mm/s @ 15000 mm/s^2</li>
+	
+	<li><strong>Resonance (input shaper):</strong> X approx. 77.6 Hz, Y approx. 29.2 Hz</li>
+	
+	<li><strong>Materials validated:</strong> PLA, ABS/ASA, PETG, TPU (profiles tuned)</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Images</h2>
+
+
+
+
+
+
+<div class="wrapper-photos" data-gallery="aquilawire">
+	<div class="gallery-grid"><a href="/assets/images-src/projects/aquilawire/gallery/printhead-front-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="0" aria-label="Open image 1: Print head"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-320-98c513597.webp 320w, /assets/images/projects/aquilawire/gallery/printhead-front-01-480-98c513597.webp 480w, /assets/images/projects/aquilawire/gallery/printhead-front-01-640-98c513597.webp 640w, /assets/images/projects/aquilawire/gallery/printhead-front-01-800-98c513597.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-320-98c513597.jpg 320w, /assets/images/projects/aquilawire/gallery/printhead-front-01-480-98c513597.jpg 480w, /assets/images/projects/aquilawire/gallery/printhead-front-01-640-98c513597.jpg 640w, /assets/images/projects/aquilawire/gallery/printhead-front-01-800-98c513597.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printhead-front-01-800-98c513597.jpg" alt="Print head" width="1536" height="2048">
+</picture>
+</a><a href="/assets/images-src/projects/aquilawire/gallery/printer-overview-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="1" aria-label="Open image 2: Aquilawire overview"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printer-overview-01-320-98c513597.webp 320w, /assets/images/projects/aquilawire/gallery/printer-overview-01-480-98c513597.webp 480w, /assets/images/projects/aquilawire/gallery/printer-overview-01-640-98c513597.webp 640w, /assets/images/projects/aquilawire/gallery/printer-overview-01-800-98c513597.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printer-overview-01-320-98c513597.jpg 320w, /assets/images/projects/aquilawire/gallery/printer-overview-01-480-98c513597.jpg 480w, /assets/images/projects/aquilawire/gallery/printer-overview-01-640-98c513597.jpg 640w, /assets/images/projects/aquilawire/gallery/printer-overview-01-800-98c513597.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printer-overview-01-800-98c513597.jpg" alt="Aquilawire overview" width="1536" height="2048">
+</picture>
+</a><a href="/assets/images-src/projects/aquilawire/gallery/screen-front-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="2" aria-label="Open image 3: CYD screen"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/screen-front-01-320-0be6d9062.webp 320w, /assets/images/projects/aquilawire/gallery/screen-front-01-480-0be6d9062.webp 480w, /assets/images/projects/aquilawire/gallery/screen-front-01-640-0be6d9062.webp 640w, /assets/images/projects/aquilawire/gallery/screen-front-01-800-0be6d9062.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/screen-front-01-320-0be6d9062.jpg 320w, /assets/images/projects/aquilawire/gallery/screen-front-01-480-0be6d9062.jpg 480w, /assets/images/projects/aquilawire/gallery/screen-front-01-640-0be6d9062.jpg 640w, /assets/images/projects/aquilawire/gallery/screen-front-01-800-0be6d9062.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/screen-front-01-800-0be6d9062.jpg" alt="CYD screen" width="2048" height="1536">
+</picture>
+</a><a href="/assets/images-src/projects/aquilawire/gallery/electronics-bay-detail-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="3" aria-label="Open image 4: Electronics bay"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-320-0be6d9062.webp 320w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-480-0be6d9062.webp 480w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-640-0be6d9062.webp 640w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-0be6d9062.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-320-0be6d9062.jpg 320w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-480-0be6d9062.jpg 480w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-640-0be6d9062.jpg 640w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-0be6d9062.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-0be6d9062.jpg" alt="Electronics bay" width="2048" height="1536">
+</picture>
+</a></div>
+
+	<div class="lightbox" data-gallery-modal role="dialog" aria-modal="true"
+		aria-label="aquilawire image gallery" hidden>
+		<div class="lightbox-backdrop" data-gallery-close></div>
+
+		<div class="lightbox-shell" tabindex="-1">
+			<div class="lightbox-topbar">
+				<p class="lightbox-counter" data-gallery-counter aria-live="polite"></p>
+				<button class="lightbox-control lightbox-close" type="button" data-gallery-close
+					aria-label="Close image viewer">
+					<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+				</button>
+			</div>
+
+			<button class="lightbox-control lightbox-previous" type="button" data-gallery-prev
+				aria-label="Previous image">
+				<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+</span>
+			</button>
+
+			<div class="lightbox-stage" data-gallery-stage><figure class="lightbox-slide" data-gallery-slide data-gallery-index="0" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-960-0767d8d73.webp 960w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1280-0767d8d73.webp 1280w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1536-0767d8d73.webp 1536w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-960-0767d8d73.jpg 960w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1280-0767d8d73.jpg 1280w, /assets/images/projects/aquilawire/gallery/printhead-front-01-1536-0767d8d73.jpg 1536w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printhead-front-01-800-0767d8d73.jpg" alt="Print head" width="1536" height="2048">
+</picture>
+<figcaption>Stealthburner print head.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="1" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/printer-overview-01-960-0767d8d73.webp 960w, /assets/images/projects/aquilawire/gallery/printer-overview-01-1280-0767d8d73.webp 1280w, /assets/images/projects/aquilawire/gallery/printer-overview-01-1536-0767d8d73.webp 1536w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/printer-overview-01-960-0767d8d73.jpg 960w, /assets/images/projects/aquilawire/gallery/printer-overview-01-1280-0767d8d73.jpg 1280w, /assets/images/projects/aquilawire/gallery/printer-overview-01-1536-0767d8d73.jpg 1536w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printer-overview-01-800-0767d8d73.jpg" alt="Aquilawire overview" width="1536" height="2048">
+</picture>
+<figcaption>Aquilawire VS.807.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="2" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/screen-front-01-960-b897fe20c.webp 960w, /assets/images/projects/aquilawire/gallery/screen-front-01-1280-b897fe20c.webp 1280w, /assets/images/projects/aquilawire/gallery/screen-front-01-1920-b897fe20c.webp 1920w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/screen-front-01-960-b897fe20c.jpg 960w, /assets/images/projects/aquilawire/gallery/screen-front-01-1280-b897fe20c.jpg 1280w, /assets/images/projects/aquilawire/gallery/screen-front-01-1920-b897fe20c.jpg 1920w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/screen-front-01-800-b897fe20c.jpg" alt="CYD screen" width="2048" height="1536">
+</picture>
+<figcaption>Custom CYD screen case.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="3" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-960-b897fe20c.webp 960w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-1280-b897fe20c.webp 1280w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-1920-b897fe20c.webp 1920w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-960-b897fe20c.jpg 960w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-1280-b897fe20c.jpg 1280w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-1920-b897fe20c.jpg 1920w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-b897fe20c.jpg" alt="Electronics bay" width="2048" height="1536">
+</picture>
+<figcaption>Electronics bay with cable lacing.</figcaption></figure></div>
+
+			<button class="lightbox-control lightbox-next" type="button" data-gallery-next
+				aria-label="Next image">
+				<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span>
+			</button>
+
+			<div class="lightbox-footer">
+				<p class="lightbox-caption" data-gallery-caption></p>
+				<div class="lightbox-thumbs" aria-label="Image thumbnails"><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="0" aria-label="Show image 1"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-320-98c513597.webp 320w, /assets/images/projects/aquilawire/gallery/printhead-front-01-480-98c513597.webp 480w, /assets/images/projects/aquilawire/gallery/printhead-front-01-640-98c513597.webp 640w, /assets/images/projects/aquilawire/gallery/printhead-front-01-800-98c513597.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printhead-front-01-320-98c513597.jpg 320w, /assets/images/projects/aquilawire/gallery/printhead-front-01-480-98c513597.jpg 480w, /assets/images/projects/aquilawire/gallery/printhead-front-01-640-98c513597.jpg 640w, /assets/images/projects/aquilawire/gallery/printhead-front-01-800-98c513597.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printhead-front-01-800-98c513597.jpg" alt="Print head" width="1536" height="2048">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="1" aria-label="Show image 2"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printer-overview-01-320-98c513597.webp 320w, /assets/images/projects/aquilawire/gallery/printer-overview-01-480-98c513597.webp 480w, /assets/images/projects/aquilawire/gallery/printer-overview-01-640-98c513597.webp 640w, /assets/images/projects/aquilawire/gallery/printer-overview-01-800-98c513597.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/printer-overview-01-320-98c513597.jpg 320w, /assets/images/projects/aquilawire/gallery/printer-overview-01-480-98c513597.jpg 480w, /assets/images/projects/aquilawire/gallery/printer-overview-01-640-98c513597.jpg 640w, /assets/images/projects/aquilawire/gallery/printer-overview-01-800-98c513597.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/printer-overview-01-800-98c513597.jpg" alt="Aquilawire overview" width="1536" height="2048">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="2" aria-label="Show image 3"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/screen-front-01-320-0be6d9062.webp 320w, /assets/images/projects/aquilawire/gallery/screen-front-01-480-0be6d9062.webp 480w, /assets/images/projects/aquilawire/gallery/screen-front-01-640-0be6d9062.webp 640w, /assets/images/projects/aquilawire/gallery/screen-front-01-800-0be6d9062.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/screen-front-01-320-0be6d9062.jpg 320w, /assets/images/projects/aquilawire/gallery/screen-front-01-480-0be6d9062.jpg 480w, /assets/images/projects/aquilawire/gallery/screen-front-01-640-0be6d9062.jpg 640w, /assets/images/projects/aquilawire/gallery/screen-front-01-800-0be6d9062.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/screen-front-01-800-0be6d9062.jpg" alt="CYD screen" width="2048" height="1536">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="3" aria-label="Show image 4"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-320-0be6d9062.webp 320w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-480-0be6d9062.webp 480w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-640-0be6d9062.webp 640w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-0be6d9062.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-320-0be6d9062.jpg 320w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-480-0be6d9062.jpg 480w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-640-0be6d9062.jpg 640w, /assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-0be6d9062.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/aquilawire/gallery/electronics-bay-detail-01-800-0be6d9062.jpg" alt="Electronics bay" width="2048" height="1536">
+</picture>
+</button></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Specifications</h2>
+
+
+
+
+<ul>
+	
+	<li>Stealthburner w/ CW2</li>
+	
+	<li>Dragon UHF w/ CHT Volcano</li>
+	
+	<li>BTT SKR Mini E3 V3.0</li>
+	
+	<li>Raspberry Pi 4 (8 GB)</li>
+	
+	<li>CYD screen (custom case)</li>
+	
+	<li>KlickyPCB probe (servo mount)</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Why not just buy a printer?</h2>
+
+<p>If the priority is time-to-part and vendor support, a ready CoreXY is usually the better choice. This build was about reuse, tuning, and evaluating what a modest donor frame can support with careful mechanical and electrical work.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Apply this approach</h2>
+
+<p>The same method, requirements first, constrained design, repeatable measurement, is what I bring to client work. If you need help selecting a machine, upgrading motion/tooling, or profiling materials, start a project discussion below.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Need something similar?</h2>
+
+<div class="wrapper-buttons">
+	
+	
+	
+	<a href="/contact/"
+		class="button button-projects" target="_blank" rel="noopener">
+		Start a project
+	</a>
+	
+</div>
+
+
+
+						
+						
+						
+						
+						<!-- _includes/faq.html -->
+
+<h2>Common questions</h2>
+<div class="entry-questions">
+
+<details>
+	<summary>Build or buy; what makes sense?</summary>
+	<p>If you value learning and customisation and can invest time, build. If you need predictable output now with minimal tuning, buy.</p>
+</details>
+
+<details>
+	<summary>Why base it on VORON Switchwire ideas?</summary>
+	<p>It is a well-documented, rigid CoreXZ pattern with community-proven parts and good serviceability.</p>
+</details>
+
+<details>
+	<summary>Why convert an Aquila instead of starting from scratch?</summary>
+	<p>Lower cost, reuse of extrusions and hardware, and a compact footprint already on hand.</p>
+</details>
+
+<details>
+	<summary>What does CoreXZ improve over a bed-slinger?</summary>
+	<p>Better Z straightness (no lead-screw wobble), lower moving mass in the print plane, and cleaner ringing characteristics when tuned.</p>
+</details>
+
+<details>
+	<summary>What did the upgrade change in real numbers?</summary>
+	<p>Surface finish improved (ringing reduced), first-layer yield increased, and stable speeds rose with input shaping to the recorded values.</p>
+</details>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    
+    {
+      "@type": "Question",
+      "name": "Build or buy; what makes sense?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you value learning and customisation and can invest time, build. If you need predictable output now with minimal tuning, buy."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "Why base it on VORON Switchwire ideas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a well-documented, rigid CoreXZ pattern with community-proven parts and good serviceability."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "Why convert an Aquila instead of starting from scratch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lower cost, reuse of extrusions and hardware, and a compact footprint already on hand."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "What does CoreXZ improve over a bed-slinger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Better Z straightness (no lead-screw wobble), lower moving mass in the print plane, and cleaner ringing characteristics when tuned."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "What did the upgrade change in real numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Surface finish improved (ringing reduced), first-layer yield increased, and stable speeds rose with input shaping to the recorded values."
+      }
+    }
+    
+  ]
+}
+</script>
+
+						
+					</div>
+				</section>
+			</div>
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>

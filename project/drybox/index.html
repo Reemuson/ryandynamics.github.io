@@ -1,0 +1,903 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Filament Dry Box | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Filament Dry Box" />
+<meta name="author" content="Ryan H" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Case study of a dual-spool filament dry box optimised for availability, cost, printability, and usability." />
+<meta property="og:description" content="Case study of a dual-spool filament dry box optimised for availability, cost, printability, and usability." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/project/drybox/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/project/drybox/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-10-30T00:00:00+11:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Filament Dry Box" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Ryan H"},"dateModified":"2025-10-05T00:00:00+11:00","datePublished":"2023-10-30T00:00:00+11:00","description":"Case study of a dual-spool filament dry box optimised for availability, cost, printability, and usability.","headline":"Filament Dry Box","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ryandynamics.com.au/project/drybox/"},"url":"https://www.ryandynamics.com.au/project/drybox/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/projects/drybox/gallery/drybox-front-01.jpg">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/projects/drybox/gallery/drybox-front-01.jpg">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main>
+						<div class="wrapper-page">
+				<section class="page project" id="entry">
+					
+					<header class="entry-header">
+						<div class="entry-header-copy">
+							<h1>Filament Dry Box</h1>
+							
+							<p class="page-deck">Dual-spool filament dry box using a locally available K-Mart container</p>
+							
+							<div class="page-meta">
+								<span>Ryan H</span>
+								<span>2023-10-30</span>
+								
+								
+								<a href="/projects-and-insights/?tag=3d-printing">
+3D Printing
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=filament-storage">
+Filament Storage
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=enclosure-design">
+Enclosure Design
+
+</a>
+								
+								
+							</div>
+						</div>
+						
+						<figure class="entry-hero-media">
+							
+							
+							
+							
+							<picture>
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-360-d5d83a581.webp 360w, /assets/images/projects/drybox/gallery/drybox-front-01-400-d5d83a581.webp 400w, /assets/images/projects/drybox/gallery/drybox-front-01-640-d5d83a581.webp 640w, /assets/images/projects/drybox/gallery/drybox-front-01-720-d5d83a581.webp 720w, /assets/images/projects/drybox/gallery/drybox-front-01-800-d5d83a581.webp 800w, /assets/images/projects/drybox/gallery/drybox-front-01-1200-d5d83a581.webp 1200w, /assets/images/projects/drybox/gallery/drybox-front-01-1280-d5d83a581.webp 1280w" type="image/webp">
+  <source sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-360-d5d83a581.jpg 360w, /assets/images/projects/drybox/gallery/drybox-front-01-400-d5d83a581.jpg 400w, /assets/images/projects/drybox/gallery/drybox-front-01-640-d5d83a581.jpg 640w, /assets/images/projects/drybox/gallery/drybox-front-01-720-d5d83a581.jpg 720w, /assets/images/projects/drybox/gallery/drybox-front-01-800-d5d83a581.jpg 800w, /assets/images/projects/drybox/gallery/drybox-front-01-1200-d5d83a581.jpg 1200w, /assets/images/projects/drybox/gallery/drybox-front-01-1280-d5d83a581.jpg 1280w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-front-01-800-d5d83a581.jpg" alt="Drybox front" width="1280" height="960">
+</picture>
+
+							
+							
+							<figcaption>Drybox front with hygrometer and label holders.</figcaption>
+							
+						</figure>
+						
+					</header>
+
+					<div class="entry-body">
+						
+						<p class="entry-tldr">
+							<strong>TL;DR:</strong> A dual-spool dry box was designed around a locally available K-Mart 9 L container. Key goals were low cost, common hardware, fast spool changes, and effective moisture control. Iterations from V1 to V3.1 improved printability, capacity, and hygrometer mounting.
+						</p>
+						
+						
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Problem</h2>
+
+<p>Many dry box designs use containers that are hard to source in Australia or uneconomical to import. Many also use a through-spool rod, which slows spool changes and handling. The requirement was an off-the-shelf local container, standard hardware, sealed filament feed, and fast spool access.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Constraints &amp; goals</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>Availability:</strong> container must be purchasable locally (K-Mart 9 L Dry-Food Container).</li>
+	
+	<li><strong>Cost:</strong> common hardware only (608 bearings, PC4-M10 couplers), minimal printed mass.</li>
+	
+	<li><strong>Usability:</strong> no central rod; spools roll on bearings, quick in/out access, feed through couplers.</li>
+	
+	<li><strong>Serviceability:</strong> desiccant tub removable and oven/microwave-dryable (PETG body + TPU lid).</li>
+	
+	<li><strong>Capacity:</strong> dual 1 kg spools, wider spools supported in later revisions.</li>
+	
+	<li><strong>Printability:</strong> sensible orientations, reduced waste, no exotic supports.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Solution overview</h2>
+
+<p>The box uses <strong>side rollers with 608 bearings</strong> so spools sit and spin freely. Two <strong>PC4-M10</strong> couplers route PTFE out the front for clean filament feed. A <strong>PETG desiccant tub</strong> with a <strong>TPU snap lid</strong> slides onto a mounting rail for quick removal and re-drying. A compact <strong>hygrometer mount</strong> gives visibility without cutting the container (V3+).</p>
+
+
+
+
+
+
+<div class="table-scroll">
+	<table class="table--compact">
+		<thead>
+			<tr>
+				
+				<th>Design element</th>
+				
+				<th>Rationale</th>
+				
+				<th>Material</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr>
+				
+				
+				<td>Side roller brackets + 608 bearings</td>
+				
+				<td>Fast spool swaps; smooth feed; no rod alignment</td>
+				
+				<td>PLA+/PETG (brackets), steel (608)</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>PC4-M10 couplers</td>
+				
+				<td>Standard PTFE interfaces; easy to source</td>
+				
+				<td>Brass/stainless</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Desiccant tub + slide-in rail</td>
+				
+				<td>Quick removal for re-dry; no warping when heated</td>
+				
+				<td>PETG (tub), TPU (lid)</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Hygrometer mount (no cut)</td>
+				
+				<td>Container remains intact; easier build</td>
+				
+				<td>PLA+</td>
+				
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Changelog</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>V1 - 2023-11-23:</strong> Initial release.</li>
+	
+	<li><strong>V2 - 2024-05-21:</strong> Redesigned base plates to reduce filament waste and increase printability; reduced roller diameter.</li>
+	
+	<li><strong>V3 - 2025-07-08:</strong> Increased max allowable spool width to 67 mm; improved hygrometer mount, removing the need to cut the tub.</li>
+	
+	<li><strong>V3.1 - 2025-07-26:</strong> Added thread-forming holes to MOUNT; new clip-on swatch.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Bill of materials</h2>
+
+
+
+
+<ul>
+	
+	<li>K-Mart 9 L Dry-Food Container (AU, link below)</li>
+	
+	<li>4 x 608 bearings (rollers)</li>
+	
+	<li>2 x PC4-M10 PTFE couplers</li>
+	
+	<li>Silica gel desiccant (loose or sachets)</li>
+	
+	<li>Optional: round hygrometer</li>
+	
+	<li>Printed parts: brackets, base plates, desiccant tub (PETG), lid (TPU), and mounts</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Printing &amp; assembly notes</h2>
+
+
+
+
+<ul>
+	
+	<li><strong>Materials:</strong> PETG for parts near heat; TPU for the desiccant lid; PLA is fine for base plates, spindles, and mounts.</li>
+	
+	<li><strong>Orientation:</strong> base plates printed to take load across layers; desiccant tub upright; no supports required.</li>
+	
+	<li><strong>Perimeters &amp; infill:</strong> 3 perimeters, 20-30% infill works well.</li>
+	
+	<li><strong>Tolerances:</strong> press-fit for 608s; thread-forming holes (V3.1) remove the need for threaded inserts.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Results</h2>
+
+<p>With fresh desiccant, humidity drops rapidly and remains low during normal use. The roller layout makes swaps trivial, and the front PTFE couplers keep feeds tidy. The V3+ changes mean the tub stays intact. No drilling, so anyone can build this with basic tools.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Images</h2>
+
+
+
+
+
+
+<div class="wrapper-photos" data-gallery="drybox">
+	<div class="gallery-grid"><a href="/assets/images-src/projects/drybox/gallery/drybox-front-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="0" aria-label="Open image 1: Drybox front"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-320-4a370731b.webp 320w, /assets/images/projects/drybox/gallery/drybox-front-01-480-4a370731b.webp 480w, /assets/images/projects/drybox/gallery/drybox-front-01-640-4a370731b.webp 640w, /assets/images/projects/drybox/gallery/drybox-front-01-800-4a370731b.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-320-4a370731b.jpg 320w, /assets/images/projects/drybox/gallery/drybox-front-01-480-4a370731b.jpg 480w, /assets/images/projects/drybox/gallery/drybox-front-01-640-4a370731b.jpg 640w, /assets/images/projects/drybox/gallery/drybox-front-01-800-4a370731b.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-front-01-800-4a370731b.jpg" alt="Drybox front" width="1280" height="960">
+</picture>
+</a><a href="/assets/images-src/projects/drybox/gallery/drybox-top-open-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="1" aria-label="Open image 2: Drybox top"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-01-320-bb726cae1.webp 320w, /assets/images/projects/drybox/gallery/drybox-top-open-01-480-bb726cae1.webp 480w, /assets/images/projects/drybox/gallery/drybox-top-open-01-640-bb726cae1.webp 640w, /assets/images/projects/drybox/gallery/drybox-top-open-01-800-bb726cae1.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-01-320-bb726cae1.jpg 320w, /assets/images/projects/drybox/gallery/drybox-top-open-01-480-bb726cae1.jpg 480w, /assets/images/projects/drybox/gallery/drybox-top-open-01-640-bb726cae1.jpg 640w, /assets/images/projects/drybox/gallery/drybox-top-open-01-800-bb726cae1.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-top-open-01-800-bb726cae1.jpg" alt="Drybox top" width="1920" height="1440">
+</picture>
+</a><a href="/assets/images-src/projects/drybox/gallery/drybox-tub-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="2" aria-label="Open image 3: Drybox desiccant holder"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-01-320-8c0cb955a.webp 320w, /assets/images/projects/drybox/gallery/drybox-tub-01-480-8c0cb955a.webp 480w, /assets/images/projects/drybox/gallery/drybox-tub-01-640-8c0cb955a.webp 640w, /assets/images/projects/drybox/gallery/drybox-tub-01-800-8c0cb955a.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-01-320-8c0cb955a.jpg 320w, /assets/images/projects/drybox/gallery/drybox-tub-01-480-8c0cb955a.jpg 480w, /assets/images/projects/drybox/gallery/drybox-tub-01-640-8c0cb955a.jpg 640w, /assets/images/projects/drybox/gallery/drybox-tub-01-800-8c0cb955a.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-tub-01-800-8c0cb955a.jpg" alt="Drybox desiccant holder" width="1920" height="1440">
+</picture>
+</a><a href="/assets/images-src/projects/drybox/gallery/drybox-tub-02.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="3" aria-label="Open image 4: Drybox desiccant mounting rail"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-02-320-6ba29a067.webp 320w, /assets/images/projects/drybox/gallery/drybox-tub-02-480-6ba29a067.webp 480w, /assets/images/projects/drybox/gallery/drybox-tub-02-640-6ba29a067.webp 640w, /assets/images/projects/drybox/gallery/drybox-tub-02-800-6ba29a067.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-02-320-6ba29a067.jpg 320w, /assets/images/projects/drybox/gallery/drybox-tub-02-480-6ba29a067.jpg 480w, /assets/images/projects/drybox/gallery/drybox-tub-02-640-6ba29a067.jpg 640w, /assets/images/projects/drybox/gallery/drybox-tub-02-800-6ba29a067.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-tub-02-800-6ba29a067.jpg" alt="Drybox desiccant mounting rail" width="1920" height="1440">
+</picture>
+</a><a href="/assets/images-src/projects/drybox/gallery/drybox-top-open-02.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="4" aria-label="Open image 5: Drybox open rear"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-02-320-7823b44e4.webp 320w, /assets/images/projects/drybox/gallery/drybox-top-open-02-480-7823b44e4.webp 480w, /assets/images/projects/drybox/gallery/drybox-top-open-02-640-7823b44e4.webp 640w, /assets/images/projects/drybox/gallery/drybox-top-open-02-800-7823b44e4.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-02-320-7823b44e4.jpg 320w, /assets/images/projects/drybox/gallery/drybox-top-open-02-480-7823b44e4.jpg 480w, /assets/images/projects/drybox/gallery/drybox-top-open-02-640-7823b44e4.jpg 640w, /assets/images/projects/drybox/gallery/drybox-top-open-02-800-7823b44e4.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-top-open-02-800-7823b44e4.jpg" alt="Drybox open rear" width="1920" height="1440">
+</picture>
+</a><a href="/assets/images-src/projects/drybox/gallery/drybox-drawing-01.jpg" class="gallery-thumb" data-gallery-trigger
+			data-gallery-index="5" aria-label="Open image 6: Drybox draft"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-drawing-01-320-de8ec8b10.webp 320w, /assets/images/projects/drybox/gallery/drybox-drawing-01-480-de8ec8b10.webp 480w, /assets/images/projects/drybox/gallery/drybox-drawing-01-640-de8ec8b10.webp 640w, /assets/images/projects/drybox/gallery/drybox-drawing-01-800-de8ec8b10.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-drawing-01-320-de8ec8b10.jpg 320w, /assets/images/projects/drybox/gallery/drybox-drawing-01-480-de8ec8b10.jpg 480w, /assets/images/projects/drybox/gallery/drybox-drawing-01-640-de8ec8b10.jpg 640w, /assets/images/projects/drybox/gallery/drybox-drawing-01-800-de8ec8b10.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-drawing-01-800-de8ec8b10.jpg" alt="Drybox draft" width="1642" height="987">
+</picture>
+</a></div>
+
+	<div class="lightbox" data-gallery-modal role="dialog" aria-modal="true"
+		aria-label="drybox image gallery" hidden>
+		<div class="lightbox-backdrop" data-gallery-close></div>
+
+		<div class="lightbox-shell" tabindex="-1">
+			<div class="lightbox-topbar">
+				<p class="lightbox-counter" data-gallery-counter aria-live="polite"></p>
+				<button class="lightbox-control lightbox-close" type="button" data-gallery-close
+					aria-label="Close image viewer">
+					<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+				</button>
+			</div>
+
+			<button class="lightbox-control lightbox-previous" type="button" data-gallery-prev
+				aria-label="Previous image">
+				<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+</span>
+			</button>
+
+			<div class="lightbox-stage" data-gallery-stage><figure class="lightbox-slide" data-gallery-slide data-gallery-index="0" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-960-d5d83a581.webp 960w, /assets/images/projects/drybox/gallery/drybox-front-01-1280-d5d83a581.webp 1280w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-960-d5d83a581.jpg 960w, /assets/images/projects/drybox/gallery/drybox-front-01-1280-d5d83a581.jpg 1280w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-front-01-800-d5d83a581.jpg" alt="Drybox front" width="1280" height="960">
+</picture>
+<figcaption>Drybox front with hygrometer and label holders.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="1" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-01-960-021fb0d24.webp 960w, /assets/images/projects/drybox/gallery/drybox-top-open-01-1280-021fb0d24.webp 1280w, /assets/images/projects/drybox/gallery/drybox-top-open-01-1920-021fb0d24.webp 1920w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-01-960-021fb0d24.jpg 960w, /assets/images/projects/drybox/gallery/drybox-top-open-01-1280-021fb0d24.jpg 1280w, /assets/images/projects/drybox/gallery/drybox-top-open-01-1920-021fb0d24.jpg 1920w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-top-open-01-800-021fb0d24.jpg" alt="Drybox top" width="1920" height="1440">
+</picture>
+<figcaption>Drybox top with lid off and spools inside.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="2" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-01-960-827eb479d.webp 960w, /assets/images/projects/drybox/gallery/drybox-tub-01-1280-827eb479d.webp 1280w, /assets/images/projects/drybox/gallery/drybox-tub-01-1920-827eb479d.webp 1920w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-01-960-827eb479d.jpg 960w, /assets/images/projects/drybox/gallery/drybox-tub-01-1280-827eb479d.jpg 1280w, /assets/images/projects/drybox/gallery/drybox-tub-01-1920-827eb479d.jpg 1920w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-tub-01-800-827eb479d.jpg" alt="Drybox desiccant holder" width="1920" height="1440">
+</picture>
+<figcaption>Drybox desiccant holder, with TPU lid.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="3" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-02-960-2071de983.webp 960w, /assets/images/projects/drybox/gallery/drybox-tub-02-1280-2071de983.webp 1280w, /assets/images/projects/drybox/gallery/drybox-tub-02-1920-2071de983.webp 1920w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-02-960-2071de983.jpg 960w, /assets/images/projects/drybox/gallery/drybox-tub-02-1280-2071de983.jpg 1280w, /assets/images/projects/drybox/gallery/drybox-tub-02-1920-2071de983.jpg 1920w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-tub-02-800-2071de983.jpg" alt="Drybox desiccant mounting rail" width="1920" height="1440">
+</picture>
+<figcaption>Drybox desiccant mounting rail.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="4" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-02-960-b0a8e1630.webp 960w, /assets/images/projects/drybox/gallery/drybox-top-open-02-1280-b0a8e1630.webp 1280w, /assets/images/projects/drybox/gallery/drybox-top-open-02-1920-b0a8e1630.webp 1920w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-02-960-b0a8e1630.jpg 960w, /assets/images/projects/drybox/gallery/drybox-top-open-02-1280-b0a8e1630.jpg 1280w, /assets/images/projects/drybox/gallery/drybox-top-open-02-1920-b0a8e1630.jpg 1920w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-top-open-02-800-b0a8e1630.jpg" alt="Drybox open rear" width="1920" height="1440">
+</picture>
+<figcaption>Drybox open rear with spools inside.</figcaption></figure><figure class="lightbox-slide" data-gallery-slide data-gallery-index="5" hidden><picture>
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-drawing-01-960-a985b7784.webp 960w, /assets/images/projects/drybox/gallery/drybox-drawing-01-1280-a985b7784.webp 1280w, /assets/images/projects/drybox/gallery/drybox-drawing-01-1642-a985b7784.webp 1642w" type="image/webp">
+  <source sizes="90vw" srcset="/assets/images/projects/drybox/gallery/drybox-drawing-01-960-a985b7784.jpg 960w, /assets/images/projects/drybox/gallery/drybox-drawing-01-1280-a985b7784.jpg 1280w, /assets/images/projects/drybox/gallery/drybox-drawing-01-1642-a985b7784.jpg 1642w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-drawing-01-800-a985b7784.jpg" alt="Drybox draft" width="1642" height="987">
+</picture>
+<figcaption>Drybox draft.</figcaption></figure></div>
+
+			<button class="lightbox-control lightbox-next" type="button" data-gallery-next
+				aria-label="Next image">
+				<span class="lucide-icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span>
+			</button>
+
+			<div class="lightbox-footer">
+				<p class="lightbox-caption" data-gallery-caption></p>
+				<div class="lightbox-thumbs" aria-label="Image thumbnails"><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="0" aria-label="Show image 1"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-320-4a370731b.webp 320w, /assets/images/projects/drybox/gallery/drybox-front-01-480-4a370731b.webp 480w, /assets/images/projects/drybox/gallery/drybox-front-01-640-4a370731b.webp 640w, /assets/images/projects/drybox/gallery/drybox-front-01-800-4a370731b.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-front-01-320-4a370731b.jpg 320w, /assets/images/projects/drybox/gallery/drybox-front-01-480-4a370731b.jpg 480w, /assets/images/projects/drybox/gallery/drybox-front-01-640-4a370731b.jpg 640w, /assets/images/projects/drybox/gallery/drybox-front-01-800-4a370731b.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-front-01-800-4a370731b.jpg" alt="Drybox front" width="1280" height="960">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="1" aria-label="Show image 2"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-01-320-bb726cae1.webp 320w, /assets/images/projects/drybox/gallery/drybox-top-open-01-480-bb726cae1.webp 480w, /assets/images/projects/drybox/gallery/drybox-top-open-01-640-bb726cae1.webp 640w, /assets/images/projects/drybox/gallery/drybox-top-open-01-800-bb726cae1.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-01-320-bb726cae1.jpg 320w, /assets/images/projects/drybox/gallery/drybox-top-open-01-480-bb726cae1.jpg 480w, /assets/images/projects/drybox/gallery/drybox-top-open-01-640-bb726cae1.jpg 640w, /assets/images/projects/drybox/gallery/drybox-top-open-01-800-bb726cae1.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-top-open-01-800-bb726cae1.jpg" alt="Drybox top" width="1920" height="1440">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="2" aria-label="Show image 3"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-01-320-8c0cb955a.webp 320w, /assets/images/projects/drybox/gallery/drybox-tub-01-480-8c0cb955a.webp 480w, /assets/images/projects/drybox/gallery/drybox-tub-01-640-8c0cb955a.webp 640w, /assets/images/projects/drybox/gallery/drybox-tub-01-800-8c0cb955a.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-01-320-8c0cb955a.jpg 320w, /assets/images/projects/drybox/gallery/drybox-tub-01-480-8c0cb955a.jpg 480w, /assets/images/projects/drybox/gallery/drybox-tub-01-640-8c0cb955a.jpg 640w, /assets/images/projects/drybox/gallery/drybox-tub-01-800-8c0cb955a.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-tub-01-800-8c0cb955a.jpg" alt="Drybox desiccant holder" width="1920" height="1440">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="3" aria-label="Show image 4"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-02-320-6ba29a067.webp 320w, /assets/images/projects/drybox/gallery/drybox-tub-02-480-6ba29a067.webp 480w, /assets/images/projects/drybox/gallery/drybox-tub-02-640-6ba29a067.webp 640w, /assets/images/projects/drybox/gallery/drybox-tub-02-800-6ba29a067.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-tub-02-320-6ba29a067.jpg 320w, /assets/images/projects/drybox/gallery/drybox-tub-02-480-6ba29a067.jpg 480w, /assets/images/projects/drybox/gallery/drybox-tub-02-640-6ba29a067.jpg 640w, /assets/images/projects/drybox/gallery/drybox-tub-02-800-6ba29a067.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-tub-02-800-6ba29a067.jpg" alt="Drybox desiccant mounting rail" width="1920" height="1440">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="4" aria-label="Show image 5"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-02-320-7823b44e4.webp 320w, /assets/images/projects/drybox/gallery/drybox-top-open-02-480-7823b44e4.webp 480w, /assets/images/projects/drybox/gallery/drybox-top-open-02-640-7823b44e4.webp 640w, /assets/images/projects/drybox/gallery/drybox-top-open-02-800-7823b44e4.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-top-open-02-320-7823b44e4.jpg 320w, /assets/images/projects/drybox/gallery/drybox-top-open-02-480-7823b44e4.jpg 480w, /assets/images/projects/drybox/gallery/drybox-top-open-02-640-7823b44e4.jpg 640w, /assets/images/projects/drybox/gallery/drybox-top-open-02-800-7823b44e4.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-top-open-02-800-7823b44e4.jpg" alt="Drybox open rear" width="1920" height="1440">
+</picture>
+</button><button class="lightbox-thumb" type="button" data-gallery-thumb
+						data-gallery-index="5" aria-label="Show image 6"><picture>
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-drawing-01-320-de8ec8b10.webp 320w, /assets/images/projects/drybox/gallery/drybox-drawing-01-480-de8ec8b10.webp 480w, /assets/images/projects/drybox/gallery/drybox-drawing-01-640-de8ec8b10.webp 640w, /assets/images/projects/drybox/gallery/drybox-drawing-01-800-de8ec8b10.webp 800w" type="image/webp">
+  <source sizes="(min-width: 1200px) 360px, (min-width: 768px) 45vw, 92vw" srcset="/assets/images/projects/drybox/gallery/drybox-drawing-01-320-de8ec8b10.jpg 320w, /assets/images/projects/drybox/gallery/drybox-drawing-01-480-de8ec8b10.jpg 480w, /assets/images/projects/drybox/gallery/drybox-drawing-01-640-de8ec8b10.jpg 640w, /assets/images/projects/drybox/gallery/drybox-drawing-01-800-de8ec8b10.jpg 800w" type="image/jpeg">
+  <img src="/assets/images/projects/drybox/gallery/drybox-drawing-01-800-de8ec8b10.jpg" alt="Drybox draft" width="1642" height="987">
+</picture>
+</button></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Files &amp; source</h2>
+
+<div class="wrapper-buttons">
+	
+	
+	
+	<a href="https://www.printables.com/model/664473-dual-filament-dry-box-k-mart-9L-dry-container"
+		class="button button-printables" target="_blank" rel="noopener">
+		Printables
+	</a>
+	
+	
+	
+	<a href="https://www.kmart.com.au/product/9#L-dry-food-storage-with-scoop-42898382"
+		class="button button-learn" target="_blank" rel="noopener">
+		K-Mart container
+	</a>
+	
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Apply this approach</h2>
+
+<p>This is the same design method I use on client work: define constraints, iterate toward buildability, validate against real-world use. If you want help selecting materials or designing around moisture and handling, start a project discussion below.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Need something similar?</h2>
+
+<div class="wrapper-buttons">
+	
+	
+	
+	<a href="/contact/"
+		class="button button-projects" target="_blank" rel="noopener">
+		Start a project
+	</a>
+	
+</div>
+
+
+
+						
+						
+						
+						
+						<!-- _includes/faq.html -->
+
+<h2>Common questions</h2>
+<div class="entry-questions">
+
+<details>
+	<summary>Why not a central rod?</summary>
+	<p>It slows spool swaps and complicates handling. Side rollers are quicker and still feed smoothly.</p>
+</details>
+
+<details>
+	<summary>What materials should I print the parts from?</summary>
+	<p>PETG or ABS for the desiccant tub, TPU for the snap lid, and PLA/PLA+ is fine for everything else.</p>
+</details>
+
+<details>
+	<summary>How often should I dry the desiccant?</summary>
+	<p>It depends on use and ambient humidity; re-dry when the hygrometer trends upward or after a spool change in humid weather.</p>
+</details>
+
+<details>
+	<summary>What relative humidity should I aim for inside the box?</summary>
+	<p>Typically under 20-30% RH for hygroscopic filaments such as Nylon and PETG; for ABS, ASA, and PC, keep it below ambient and stable.</p>
+</details>
+
+<details>
+	<summary>Do I need PTFE couplers?</summary>
+	<p>Couplers keep the filament path sealed and tidy; you can opt to leave them out if you want to just use the box as a dry container.</p>
+</details>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    
+    {
+      "@type": "Question",
+      "name": "Why not a central rod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It slows spool swaps and complicates handling. Side rollers are quicker and still feed smoothly."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "What materials should I print the parts from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PETG or ABS for the desiccant tub, TPU for the snap lid, and PLA/PLA+ is fine for everything else."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "How often should I dry the desiccant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on use and ambient humidity; re-dry when the hygrometer trends upward or after a spool change in humid weather."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "What relative humidity should I aim for inside the box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typically under 20-30% RH for hygroscopic filaments such as Nylon and PETG; for ABS, ASA, and PC, keep it below ambient and stable."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "Do I need PTFE couplers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Couplers keep the filament path sealed and tidy; you can opt to leave them out if you want to just use the box as a dry container."
+      }
+    }
+    
+  ]
+}
+</script>
+
+						
+					</div>
+				</section>
+			</div>
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,656 @@
+<!-- _layouts/default.html -->
+
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head><!-- _includes/head.html -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="alternate icon" href="/favicon.ico">
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#CC2231">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Custom PCB vs Off-the-Shelf Module | Ryan Dynamics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Custom PCB vs Off-the-Shelf Module" />
+<meta name="author" content="Ryan H" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="When to use off-the-shelf modules, when to design a custom PCB, and how to choose the right approach for prototype electronics." />
+<meta property="og:description" content="When to use off-the-shelf modules, when to design a custom PCB, and how to choose the right approach for prototype electronics." />
+<link rel="canonical" href="https://www.ryandynamics.com.au/insight/custom-pcb-vs-modules/" />
+<meta property="og:url" content="https://www.ryandynamics.com.au/insight/custom-pcb-vs-modules/" />
+<meta property="og:site_name" content="Ryan Dynamics" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-06-30T00:00:00+11:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Custom PCB vs Off-the-Shelf Module" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Ryan H"},"dateModified":"2026-06-30T00:00:00+11:00","datePublished":"2026-06-30T00:00:00+11:00","description":"When to use off-the-shelf modules, when to design a custom PCB, and how to choose the right approach for prototype electronics.","headline":"Custom PCB vs Off-the-Shelf Module","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ryandynamics.com.au/insight/custom-pcb-vs-modules/"},"url":"https://www.ryandynamics.com.au/insight/custom-pcb-vs-modules/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+
+
+
+
+
+<meta property="og:image" content="https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg">
+<meta name="twitter:image" content="https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg">
+
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-ext-wght-italic.woff2") format("woff2");
+		unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	}
+
+	@font-face {
+		font-family: "Inter";
+		font-style: italic;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/assets/fonts/inter-latin-wght-italic.woff2") format("woff2");
+		unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	}
+</style>
+
+<script>
+	document.documentElement.classList.remove('no-js');
+</script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+</head>
+
+<body class="site-bg">
+	<!-- _includes/nav.html -->
+
+<nav class="site-navigation" aria-label="Primary navigation">
+	<div class="nav-wrapper">
+		<a href="/" class="logo-wrapper" aria-label="Ryan Dynamics home">
+			<img src="/assets/images-src/shared/logos/logo-wordmark.svg" alt="Ryan Dynamics" class="logo" width="120" height="120">
+		</a>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-open" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span>
+			<span class="lucide-icon nav-toggle-icon nav-toggle-icon-close" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span>
+		</button>
+
+		<ul class="nav-links" id="primary-navigation">
+			
+			<li>
+				
+				<details class="dropdown nav-services">
+					<summary class="dropdown-button">Services</summary>
+					<div class="dropdown-menu">
+						<ul>
+							<li><a href="/services/drafting/">CAD and technical drafting</a></li><li><a href="/services/3d-printing/">3D printing and prototyping</a></li><li><a href="/services/electronics/">Electronics design</a></li><li><a href="/services/programming/">Embedded firmware</a></li>
+						</ul>
+					</div>
+				</details>
+				
+			</li>
+			
+			<li>
+				<a href="/projects-and-insights/">Projects and insights</a>
+			</li>
+			
+			<li>
+				<a href="/contact/">Start a project</a>
+			</li>
+			
+		</ul>
+	</div>
+</nav>
+
+	<div class="site-container">
+		<main>
+						<div class="wrapper-page">
+				<section class="page insight" id="entry">
+					
+					<header class="entry-header">
+						<div class="entry-header-copy">
+							<h1>Custom PCB vs Off-the-Shelf Module</h1>
+							
+							<p class="page-deck">Choosing the right level of hardware for a prototype or small product.</p>
+							
+							<div class="page-meta">
+								<span>Ryan H</span>
+								<span>2026-6-30</span>
+								
+								
+								<a href="/projects-and-insights/?tag=electronics">
+Electronics
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=pcb-design">
+PCB Design
+
+</a>
+								
+								<a href="/projects-and-insights/?tag=prototyping">
+Prototyping
+
+</a>
+								
+								
+							</div>
+						</div>
+						
+					</header>
+
+					<div class="entry-body">
+						
+						<p class="entry-tldr">
+							<strong>TL;DR:</strong> Off-the-shelf modules are excellent for proving an idea quickly. Custom PCBs start to make sense when reliability, size, wiring, mounting, repeatability, protection, or production consistency become important.
+						</p>
+						
+						
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>There is no single right answer</h2>
+
+<p>A custom PCB is not automatically better than an off-the-shelf module. The right choice depends on what stage the project is at, what needs to be proven, how the hardware will be used, and whether the design needs to be repeated.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>When modules make sense</h2>
+
+<p>Modules and development boards are often the fastest way to test an idea. They reduce early design effort and let you focus on the unknown parts of the problem.</p>
+
+
+
+
+
+<ul>
+	
+	<li><strong>Early prototypes:</strong> Useful when the goal is to test whether the idea works at all.</li>
+	
+	<li><strong>One-off tools:</strong> Good for internal rigs, test fixtures, and temporary equipment.</li>
+	
+	<li><strong>Unknown requirements:</strong> Helpful when sensors, firmware, or user behaviour are still changing.</li>
+	
+	<li><strong>Lower upfront cost:</strong> Less engineering time is needed before the first functional test.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Where modules start to struggle</h2>
+
+
+
+
+
+<div class="table-scroll">
+	<table class="table--compact">
+		<thead>
+			<tr>
+				
+				<th>Issue</th>
+				
+				<th>Why it matters</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr>
+				
+				
+				<td>Loose wiring</td>
+				
+				<td>Harder to make reliable in vibration, transport, or field use</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Poor mounting</td>
+				
+				<td>Dev boards are not always shaped for real enclosures</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Exposed connections</td>
+				
+				<td>Easier to damage or miswire</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Inconsistent assembly</td>
+				
+				<td>Hand wiring is harder to repeat across multiple units</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Limited protection</td>
+				
+				<td>Modules may not handle real power faults, load spikes, or noisy supplies</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Awkward size</td>
+				
+				<td>Stacked boards and jumper wires often waste enclosure space</td>
+				
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>When a custom PCB starts to make sense</h2>
+
+<p>A custom PCB becomes more attractive when the design needs to be robust, repeatable, compact, serviceable, or easier to assemble. It can also reduce wiring complexity and make the system clearer to test and document.</p>
+
+
+
+
+
+<ul>
+	
+	<li><strong>Repeat builds:</strong> The same circuit needs to be made more than once.</li>
+	
+	<li><strong>Field equipment:</strong> The hardware must survive vibration, heat, dust, moisture, or rough handling.</li>
+	
+	<li><strong>Tight enclosure:</strong> The electronics need to fit a specific space or mounting pattern.</li>
+	
+	<li><strong>Cleaner wiring:</strong> Connectors, protection, and cable routing need to be designed properly.</li>
+	
+	<li><strong>Integrated functions:</strong> Power, sensing, control, indicators, and communications need to work as one system.</li>
+	
+</ul>
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>A staged approach often works best</h2>
+
+<p>Many projects do not need to jump straight to a custom board. A sensible path is to prove the risky parts with modules, then design a PCB once the requirements are clearer.</p>
+
+
+
+
+
+
+<div class="table-scroll">
+	<table class="table--compact">
+		<thead>
+			<tr>
+				
+				<th>Stage</th>
+				
+				<th>Hardware style</th>
+				
+				<th>Purpose</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr>
+				
+				
+				<td>Concept test</td>
+				
+				<td>Dev board and modules</td>
+				
+				<td>Prove the basic function</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Prototype</td>
+				
+				<td>Mixed modules and custom wiring</td>
+				
+				<td>Test the system in a realistic form</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Refined prototype</td>
+				
+				<td>Custom PCB</td>
+				
+				<td>Improve reliability, fit, and repeatability</td>
+				
+			</tr>
+			
+			<tr>
+				
+				
+				<td>Small batch</td>
+				
+				<td>Revised PCB and enclosure</td>
+				
+				<td>Make assembly and support more consistent</td>
+				
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>The trade-off</h2>
+
+<p>Modules usually reduce early cost and time. Custom PCBs usually improve repeatability, integration, reliability, and fit. The decision is less about which is technically superior and more about which risk matters most at the current stage.</p>
+
+
+
+
+
+
+
+
+						
+						<!-- _includes/entry_section.html -->
+
+
+
+
+
+<h2>Related services</h2>
+
+<div class="wrapper-buttons">
+	
+	
+	
+	<a href="/services/electronics/"
+		class="button button-learn" target="_blank" rel="noopener">
+		Electronics Design
+	</a>
+	
+	
+	
+	<a href="/services/programming/"
+		class="button button-learn" target="_blank" rel="noopener">
+		Embedded & Control
+	</a>
+	
+	
+	
+	<a href="/contact/"
+		class="button button-projects" target="_blank" rel="noopener">
+		Get in touch
+	</a>
+	
+</div>
+
+
+
+						
+						
+						
+						
+						<!-- _includes/faq.html -->
+
+<h2>Common questions</h2>
+<div class="entry-questions">
+
+<details>
+	<summary>Do I always need a custom PCB for a prototype?</summary>
+	<p>No. Off-the-shelf modules are often the right choice for early testing.</p>
+</details>
+
+<details>
+	<summary>When does a custom PCB become worthwhile?</summary>
+	<p>It becomes worthwhile when reliability, size, repeatability, wiring, protection, or assembly quality matter enough to justify the design effort.</p>
+</details>
+
+<details>
+	<summary>Can a project start with modules and move to a PCB later?</summary>
+	<p>Yes. That is often the most sensible path because the early prototype helps clarify what the custom PCB actually needs to do.</p>
+</details>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    
+    {
+      "@type": "Question",
+      "name": "Do I always need a custom PCB for a prototype?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Off-the-shelf modules are often the right choice for early testing."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "When does a custom PCB become worthwhile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It becomes worthwhile when reliability, size, repeatability, wiring, protection, or assembly quality matter enough to justify the design effort."
+      }
+    },
+    
+    {
+      "@type": "Question",
+      "name": "Can a project start with modules and move to a PCB later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. That is often the most sensible path because the early prototype helps clarify what the custom PCB actually needs to do."
+      }
+    }
+    
+  ]
+}
+</script>
+
+						
+					</div>
+				</section>
+			</div>
+
+		</main>
+	</div>
+	<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="footer-business">
+			© 2020–2026 Ryan Dynamics · ABN 18 531 301 208 · Newcastle, NSW
+		</p>
+		
+		<nav class="footer-navigation" aria-label="Legal and business information">
+			<ul class="footer-links">
+				<li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website Terms</a></li><li><a href="/contact/">Contact</a></li>
+			</ul>
+		</nav>
+		
+	</div>
+</footer>
+
+	
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.ryandynamics.com.au#org",
+  "name": "Ryan Dynamics",
+  "legalName": "Ryan Dynamics",
+  "url": "https://www.ryandynamics.com.au",
+  "logo": "https://www.ryandynamics.com.au/assets/images-src/shared/logos/logo-block.jpg",
+  
+  
+  
+  
+  "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": "18 531 301 208" },
+  
+  
+  
+  
+  "address": {
+    "@type": "PostalAddress",
+    
+    "addressLocality": "Newcastle",
+    "addressRegion": "NSW",
+    
+    "addressCountry": "AU"
+  },
+  
+  
+  "areaServed": ["Newcastle NSW", "Lake Macquarie", "Maitland", "Port Stephens"],
+  
+  
+  "openingHoursSpecification": [
+    
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+    
+  ]
+  
+}
+</script>
+
+
+
+</body>
+
+</html>
