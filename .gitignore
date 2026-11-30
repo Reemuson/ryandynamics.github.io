@@ -50,3 +50,6 @@ Desktop.ini
 # --- VS Code ---
 .vscode/*
 !.vscode/tasks.json
+
+# Local verification output and Pages publication worktree
+/.theme-validation/

@@ -11,6 +11,7 @@
 	"devDependencies": {
 		"@puppeteer/browsers": "2.10.10",
 		"chrome-launcher": "1.2.1",
-		"lighthouse": "13.4.1"
+		"lighthouse": "13.4.1",
+		"puppeteer-core": "25.5.0"
 	}
 }

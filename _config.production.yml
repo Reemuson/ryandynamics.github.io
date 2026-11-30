@@ -1,0 +1,4 @@
+# Production-only overrides, layered over _config.yaml by scripts/site.ps1.
+# Never publish Sass source maps: they embed the private theme source.
+sass:
+  sourcemap: never
