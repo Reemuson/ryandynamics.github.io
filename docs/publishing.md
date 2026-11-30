@@ -30,7 +30,7 @@ the theme checkout, commit there, and preview again (no gem rebuild is needed).
 
 ## Publishing
 
-1. Commit your work and be on `main` with a clean tree.
+1. Commit your work and be on `main` (the migrated source) with a clean tree.
 2. The theme checkout must be clean and at the commit in `theme-pin.json`.
 3. Publish locally:
 
@@ -90,25 +90,48 @@ git -C ../Webdev_Ryan-Dynamics-Pages push origin gh-pages
 
 If the source change was the problem, revert it in this repository as well.
 
-## One-time GitHub configuration
+## Migration sequence (one time)
 
-Already live: custom domain `www.ryandynamics.com.au`, HTTPS enforced.
+Normal publication requires the migrated source on `main`, so the order matters. The live
+site is served from the last Actions deployment and is untouched until step 5.
 
-1. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch
-   `gh-pages`, folder `/ (root)`. Do this only once `gh-pages` has been pushed.
-   The custom domain is kept by the `CNAME` file in the branch.
-2. **Settings → Environments → github-pages → Deployment branches**: add `gh-pages`
-   (it currently allows only `main`, which would block branch-based Pages deployments).
-3. The old Actions workflow is removed by this change; merge it only after step 1.
+1. Merge the migration PR to `main`. The Actions workflow is removed, so the merge deploys
+   nothing and the current live site stays up.
+2. On `main` with a clean tree and the pinned theme checked out: `pwsh scripts/site.ps1 publish`,
+   inspect, then push `gh-pages` (`-Push`, or `git push -u origin gh-pages`).
+3. Settings → Environments → `github-pages` → Deployment branches: add `gh-pages`
+   (only `main` was allowed, which would block branch-based Pages builds).
+4. Record the current Pages settings (`gh api repos/<owner>/<repo>/pages`): custom domain,
+   `https_enforced`, certificate state.
+5. Switch the source: Settings → Pages → Build and deployment → **Deploy from a branch**,
+   `gh-pages`, `/ (root)` (API: `PUT /repos/<owner>/<repo>/pages` with `build_type=legacy`,
+   `source[branch]=gh-pages`, `source[path]=/`, repeating `cname` and `https_enforced`).
+6. Verify the custom domain and HTTPS again explicitly: Pages API still reports
+   `cname: www.ryandynamics.com.au`, `https_enforced: true`, certificate `approved`; the
+   site answers over HTTPS, `http://` redirects to HTTPS, and the principal routes, assets
+   and contact form configuration match the published output. Never submit a real enquiry.
 
-Rollback of this configuration: switch the source back to GitHub Actions and restore
-`.github/workflows/build.yaml` from `main` history (it needs the theme available to CI,
-which this arrangement deliberately avoids).
+## Rolling back the whole migration
+
+Rollback of a single publication is `site.ps1 rollback` above. To undo the migration itself,
+restore the compatible source tree, the original workflow and the Pages configuration together:
+
+1. Revert the migration merge on `main` (`git revert -m 1 <merge-sha>`), so the Actions-based
+   source tree and `.github/workflows/build.yaml` return together. Do not push yet.
+2. Switch Pages back: `gh api -X PUT repos/<owner>/<repo>/pages -f build_type=workflow`
+   (repeat `cname` and `https_enforced=true`), then push the revert, which runs the restored
+   workflow and deploys.
+3. Re-verify domain, HTTPS and routes as in step 6 above. Leave `gh-pages` in place; it is
+   inert while the source is the workflow.
+
+Pages must be switched back **before or together with** the revert, never left pointing at a
+branch whose content no longer matches the source on `main`.
 
 ## Known limitations
 
-- On Windows the Ruby process intermittently crashes on exit (`0xC0000005`) after a
-  completed build. The script accepts that one signature and relies on validation.
+- On Windows the Ruby process intermittently crashes (`0xC0000005`). The build fails closed:
+  that one code is retried once into a fresh `_site`; the crash is never accepted as success
+  and any other failure aborts immediately.
 - Publication depends on this one machine having the sibling theme checkout.
 - The history of this repository already contains the pre-extraction shared files; the
   theme is private going forward.
