@@ -79,8 +79,18 @@ function Build-Site {
 	if (Test-Path $Site) { Remove-Item $Site -Recurse -Force }
 	Push-Location $Root
 	try {
-		& bundle exec jekyll build --config '_config.yaml,_config.production.yml' --destination _site
-		if ($LASTEXITCODE -ne 0) { throw 'Jekyll build failed' }
+		& bundle exec jekyll build --config '_config.yaml,_config.production.yml' --destination _site 2>&1 |
+			Tee-Object -Variable buildLog |
+			Where-Object { "$_" -notmatch 'Generating new image|VIPS-WARNING|^\s*$' } |
+			ForEach-Object { "$_" }
+		$completed = ($buildLog -join "`n") -match 'done in [\d.]+ seconds'
+		# On Windows the Ruby process intermittently hits an access violation (0xC0000005)
+		# in a native extension while exiting, after the build has finished. Accept that
+		# one signature only; the output is validated before anything is published.
+		if ($LASTEXITCODE -eq -1073741819 -and $completed) {
+			Write-Warning 'Jekyll crashed on exit (0xC0000005) after completing the build; relying on output validation.'
+		}
+		elseif ($LASTEXITCODE -ne 0) { throw "Jekyll build failed (exit $LASTEXITCODE)" }
 	}
 	finally { Pop-Location }
 }
