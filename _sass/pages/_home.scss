@@ -1,6 +1,6 @@
 // _sass/pages/_home.scss
 
-@use "../settings" as s;
+@use "ryandynamics/settings" as s;
 
 $home_section_spacing: clamp(3.5rem, 7vw, 5.5rem);
 $home_reading_width: 74ch;
