@@ -1,6 +1,6 @@
 // _sass/pages/_service.scss
 
-@use "../settings" as s;
+@use "ryandynamics/settings" as s;
 
 $service_section_spacing: clamp(3.75rem, 7vw, 5.75rem);
 $service_reading_width: 74ch;

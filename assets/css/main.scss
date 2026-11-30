@@ -1,24 +1,24 @@
 --- 
 ---
-@use "settings" as s;
+@use "ryandynamics/settings" as s;
 
 // Base
-@use "base/reset";
-@use "base/typography";
-@use "base/utilities";
+@use "ryandynamics/base/reset";
+@use "ryandynamics/base/typography";
+@use "ryandynamics/base/utilities";
 
 // Layout
-@use "layout/wrapper";
-@use "layout/nav";
-@use "layout/footer";
+@use "ryandynamics/layout/wrapper";
+@use "ryandynamics/layout/nav";
+@use "ryandynamics/layout/footer";
 
 // Components
-@use "components/buttons";
-@use "components/cards";
+@use "ryandynamics/components/buttons";
+@use "ryandynamics/components/cards";
 @use "components/forms";
-@use "components/dropdown";
-@use "components/lightbox";
-@use "components/testimonials";
+@use "ryandynamics/components/dropdown";
+@use "ryandynamics/components/lightbox";
+@use "ryandynamics/components/testimonials";
 
 // Pages
 @use "pages/home";

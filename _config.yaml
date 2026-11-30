@@ -3,6 +3,52 @@ description: Industrial design, electronics & 3D printing in Newcastle, NSW, Aus
 url: https://www.ryandynamics.com.au
 baseurl: ""
 
+theme: ryandynamics-jekyll-theme
+
+theme_settings:
+  brand_name: Ryan Dynamics
+  home_url: /
+  logo: /assets/images-src/shared/logos/logo-wordmark.svg
+  social_image: /assets/images-src/shared/logos/logo-block.jpg
+  favicon: /favicon.svg
+  favicon_ico: /favicon.ico
+  apple_touch_icon: /apple-touch-icon.png
+  manifest: /site.webmanifest
+  copyright_start: 2020
+  footer_detail: "ABN 18 531 301 208 · Newcastle, NSW"
+  footer_label: Legal and business information
+  body_include: site_body.html
+  scripts:
+    - /assets/js/site.js
+  navigation:
+    - label: Services
+      class: nav-services
+      children:
+        - { label: CAD and technical drafting, url: /services/drafting/ }
+        - { label: 3D printing and prototyping, url: /services/3d-printing/ }
+        - { label: Electronics design, url: /services/electronics/ }
+        - { label: Embedded firmware, url: /services/programming/ }
+    - { label: Projects and insights, url: /projects-and-insights/ }
+    - { label: Start a project, url: /contact/ }
+  footer_links:
+    - { label: Privacy, url: /privacy/ }
+    - { label: Website Terms, url: /website-terms/ }
+    - { label: Contact, url: /contact/ }
+
+exclude:
+  # Development-only and local-only files never belong in the published site.
+  - chrome
+  - reports
+  - .theme-validation
+  - docs
+  - scripts
+  - README.md
+  - package.json
+  - package-lock.json
+  - theme-pin.json
+  - Gemfile
+  - Gemfile.lock
+
 timezone: Australia/Sydney
 recaptcha_site_key: "6Lf_MkstAAAAAPo44WcvGzZePeO-UaArZMl2BX_h"
 

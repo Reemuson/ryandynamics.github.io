@@ -1,14 +1,7 @@
-<!-- _layouts/entry.html -->
-
-<!doctype html>
-<html lang="en" class="no-js">
-
-<head>{% include head.html %}</head>
-
-<body class="site-bg">
-	{% include nav.html %}
-	<div class="site-container">
-		<main>
+---
+layout: default
+main_id: false
+---
 			<div class="wrapper-page">
 				<section class="page {{ page.collection | default: 'page' }}" id="entry">
 					{% assign hero_image = page.hero_image | default: page.images.first %}
@@ -63,10 +56,3 @@
 					</div>
 				</section>
 			</div>
-		</main>
-	</div>
-	{% include footer.html %}
-	{% include localbusiness.html %}
-</body>
-
-</html>

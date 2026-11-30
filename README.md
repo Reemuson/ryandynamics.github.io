@@ -8,7 +8,7 @@ Ryan Dynamics provides electronics, embedded firmware, technical drafting, rever
 
 ## Technical overview
 
-The site is a static Jekyll website deployed with GitHub Pages.
+The site is a static Jekyll website. It is built locally and the generated output is published to the `gh-pages` branch of GitHub Pages.
 
 Key characteristics:
 
@@ -21,14 +21,17 @@ Key characteristics:
 
 ## Local development
 
-Prerequisites:
+Prerequisites: Ruby 3.4 and Bundler, Node.js LTS, PowerShell 7, libvips, and the private
+theme checked out as a sibling directory (`../Webdev_Ryan-Dynamics-Theme`).
 
-- Ruby
-- Bundler
-- Node.js LTS
-
-Install dependencies:
-
-```bash
+```powershell
 bundle install
 npm install
+pwsh scripts/site.ps1 preview
+```
+
+## Shared theme and publishing
+
+Presentation comes from the private Ryan Dynamics Jekyll theme, pinned by commit in
+`theme-pin.json`. The theme is never committed or vendored here. Production builds,
+validation, publication and rollback are described in [docs/publishing.md](docs/publishing.md).
