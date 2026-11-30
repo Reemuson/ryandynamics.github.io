@@ -76,23 +76,27 @@ function Assert-Source {
 function Build-Site {
 	$env:BUNDLE_FROZEN = 'true'
 	$env:JEKYLL_ENV = 'production'
-	if (Test-Path $Site) { Remove-Item $Site -Recurse -Force }
-	Push-Location $Root
-	try {
-		& bundle exec jekyll build --config '_config.yaml,_config.production.yml' --destination _site 2>&1 |
-			Tee-Object -Variable buildLog |
-			Where-Object { "$_" -notmatch 'Generating new image|VIPS-WARNING|^\s*$' } |
-			ForEach-Object { "$_" }
-		$completed = ($buildLog -join "`n") -match 'done in [\d.]+ seconds'
-		# On Windows the Ruby process intermittently hits an access violation (0xC0000005)
-		# in a native extension while exiting, after the build has finished. Accept that
-		# one signature only; the output is validated before anything is published.
-		if ($LASTEXITCODE -eq -1073741819 -and $completed) {
-			Write-Warning 'Jekyll crashed on exit (0xC0000005) after completing the build; relying on output validation.'
+	# Any abnormal termination fails the build. The only allowance is ONE retry, into a
+	# fresh output directory, after the intermittent Windows access violation (0xC0000005)
+	# in Ruby's native extensions. The crash itself is never treated as success.
+	$crash = -1073741819
+	for ($attempt = 1; $attempt -le 2; $attempt++) {
+		if (Test-Path $Site) { Remove-Item $Site -Recurse -Force }
+		Push-Location $Root
+		try {
+			& bundle exec jekyll build --config '_config.yaml,_config.production.yml' --destination _site 2>&1 |
+				Where-Object { "$_" -notmatch 'Generating new image|VIPS-WARNING|^\s*$' } |
+				ForEach-Object { "$_" }
+			$code = $LASTEXITCODE
 		}
-		elseif ($LASTEXITCODE -ne 0) { throw "Jekyll build failed (exit $LASTEXITCODE)" }
+		finally { Pop-Location }
+		if ($code -eq 0) { return }
+		if ($code -eq $crash -and $attempt -lt 2) {
+			Write-Warning 'Jekyll crashed (0xC0000005); retrying once with a fresh output directory.'
+			continue
+		}
+		throw "Jekyll build failed (exit $code, attempt $attempt)"
 	}
-	finally { Pop-Location }
 }
 
 function Test-Site {
