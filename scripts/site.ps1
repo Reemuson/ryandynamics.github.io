@@ -39,8 +39,10 @@ $Domain = 'www.ryandynamics.com.au'
 
 function Invoke-Git {
 	param([string]$Dir, [string[]]$GitArgs, [switch]$Raw)
-	# Output bytes must be committed exactly as validated, so never convert line endings.
-	$output = & git -C $Dir -c core.autocrlf=false -c core.safecrlf=false @GitArgs 2>&1
+	# Published output must be committed byte-for-byte as validated, so the Pages worktree
+	# never converts line endings. Source and theme repositories use the normal settings.
+	$exact = if ($Dir -eq $PagesDir) { @('-c', 'core.autocrlf=false', '-c', 'core.safecrlf=false') } else { @() }
+	$output = & git -C $Dir @exact @GitArgs 2>&1
 	if ($LASTEXITCODE -ne 0) { throw "git $($GitArgs -join ' ') failed in ${Dir}: $output" }
 	if ($Raw) { return $output }
 	return ($output | ForEach-Object { "$_" }) -join "`n"
