@@ -16,7 +16,7 @@ body_class: legal-page
 <div class="legal-dates" markdown="1">
 
 **Effective date:** 28 July 2026  
-**Last updated:** 28 July 2026
+**Last updated:** 2 December 2026
 
 </div>
 
