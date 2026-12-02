@@ -158,6 +158,15 @@ layout: default
 		</nav>
 		{% endif %}
 
+		{% if page.related_resource %}
+		<aside class="service-section service-resource" aria-label="Related resource">
+			<p class="service-note">
+				{{ page.related_resource.text }}
+				<a href="{{ page.related_resource.url | relative_url }}">{{ page.related_resource.label }}</a>{{ page.related_resource.suffix }}
+			</p>
+		</aside>
+		{% endif %}
+
 		<section class="service-section service-contact" id="wrapper-contact"
 			aria-labelledby="service-contact-title">
 			<div class="service-section-heading">

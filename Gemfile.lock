@@ -1,7 +1,7 @@
 PATH
   remote: ../Webdev_Ryan-Dynamics-Theme
   specs:
-    ryandynamics-jekyll-theme (0.1.0)
+    ryandynamics-jekyll-theme (0.3.0)
       jekyll (>= 4.3, < 5)
       jekyll-sass-converter (~> 3.0)
       jekyll-seo-tag (~> 2.8)
@@ -144,7 +144,7 @@ DEPENDENCIES
   jekyll-sitemap (~> 1.4)
   jekyll_picture_tag (~> 2.1)
   logger (~> 1.6)
-  ryandynamics-jekyll-theme (= 0.1.0)!
+  ryandynamics-jekyll-theme (= 0.3.0)!
   tzinfo (~> 2.0)
   tzinfo-data
   webrick

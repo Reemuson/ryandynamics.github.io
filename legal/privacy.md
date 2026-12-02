@@ -24,6 +24,8 @@ Ryan Dynamics (ABN 18 531 301 208) is a sole-trader business based in Newcastle,
 
 This policy explains how Ryan Dynamics handles personal information when you use this website or contact the business.
 
+The Ryan Dynamics Tools website at tools.ryandynamics.com.au is a separate website with its own [Privacy Policy](https://tools.ryandynamics.com.au/privacy/). This policy does not apply to the use of those tools.
+
 ## Information collected
 
 Ryan Dynamics may collect:

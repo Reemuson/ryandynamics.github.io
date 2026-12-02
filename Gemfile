@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 # Private shared theme: sibling checkout, pinned by commit in theme-pin.json.
 # Production builds run locally (scripts/site.ps1); the theme is never vendored here.
-gem "ryandynamics-jekyll-theme", "= 0.1.0", path: "../Webdev_Ryan-Dynamics-Theme"
+gem "ryandynamics-jekyll-theme", "= 0.3.0", path: "../Webdev_Ryan-Dynamics-Theme"
 
 # Core
 gem "jekyll", "~> 4.3"

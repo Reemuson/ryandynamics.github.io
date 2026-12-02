@@ -29,8 +29,10 @@ theme_settings:
         - { label: Electronics design, url: /services/electronics/ }
         - { label: Embedded firmware, url: /services/programming/ }
     - { label: Projects and insights, url: /projects-and-insights/ }
+    - { label: Tools, url: 'https://tools.ryandynamics.com.au/', external: true }
     - { label: Start a project, url: /contact/ }
   footer_links:
+    - { label: Tools, url: 'https://tools.ryandynamics.com.au/' }
     - { label: Privacy, url: /privacy/ }
     - { label: Website Terms, url: /website-terms/ }
     - { label: Contact, url: /contact/ }

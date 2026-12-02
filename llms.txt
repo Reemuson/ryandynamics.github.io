@@ -10,6 +10,11 @@
 - [Privacy policy](https://www.ryandynamics.com.au/privacy/): Privacy information.
 - [Website terms](https://www.ryandynamics.com.au/website-terms/): Website use terms.
 
+## Tools
+
+- [Ryan Dynamics Tools](https://tools.ryandynamics.com.au/): Browser-based engineering and workshop tools.
+- [PARTS — Label Designer](https://tools.ryandynamics.com.au/tools/parts-labels/): Label sheets for electronic components and fasteners.
+
 ## Services
 
 - [Electronics](https://www.ryandynamics.com.au/services/electronics/): Custom PCBs, wiring, and specialised equipment electronics.
