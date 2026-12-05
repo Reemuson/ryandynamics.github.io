@@ -40,7 +40,8 @@ async function serve(root, baseurl = '') {
 }
 const before = await serve(resolve('.theme-validation/before'));
 const after = await serve(resolve('.theme-validation/after'));
-const tools = await serve(resolve('.theme-validation/tools'), '/preview');
+const website_only = process.argv.includes('--website-only');
+const tools = website_only ? null : await serve(resolve('.theme-validation/tools'), '/preview');
 const browser = await puppeteer.launch({
 	executablePath: process.env.CHROME_PATH || await find_chrome(resolve('chrome')),
 	headless: true,
@@ -167,12 +168,20 @@ try {
 	await filters.close();
 
 	const contact = await page_for(after.origin, '/contact/', 390);
+	assert.ok(await contact.$eval('[data-contact-form]', form =>
+		new URL(form.action).hostname === 'formspree.io' && form.method.toLowerCase() === 'post'),
+	'The enquiry form submits to Formspree');
+	assert.equal(await contact.$eval('link[rel="canonical"]', element => element.href),
+		'https://www.ryandynamics.com.au/contact/');
+	assert.ok(await contact.$$eval('a[href]', links =>
+		links.some(link => new URL(link.href).hostname === 'tools.ryandynamics.com.au')),
+	'The commercial website links to Tools');
 	await contact.$eval('[data-contact-form]', form => form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
 	assert.match(await contact.$eval('[data-form-status]', element => element.textContent), /highlighted fields/);
 	report.interactions.push('Invalid enquiry blocked locally without external submission');
 	await contact.close();
 
-	for (const width of [390, 1440]) {
+	for (const width of tools ? [390, 1440] : []) {
 		const tool_page = await page_for(tools.origin, '/preview/', width);
 		assert.equal(await tool_page.$eval('link[rel="canonical"]', element => element.href), 'https://tools.ryandynamics.com.au/preview/');
 		assert.equal(await tool_page.$eval('.logo-wrapper', element => element.href), 'https://www.ryandynamics.com.au/');
@@ -184,7 +193,7 @@ try {
 		await tool_page.screenshot({ fullPage: true, path: join(output, `tools-${width}.png`) });
 		await tool_page.close();
 	}
-	report.interactions.push('Independent tools consumer: baseurl, fonts, branding, cross-domain links, canonical and no business metadata');
+	if (tools) report.interactions.push('Independent tools consumer: baseurl, fonts, branding, cross-domain links, canonical and no business metadata');
 	assert.deepEqual(report.requests_failed, [], 'Asset HTTP failures');
 	assert.deepEqual(report.failures, [], 'Browser regressions');
 } catch (error) {
@@ -193,6 +202,6 @@ try {
 } finally {
 	await writeFile(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 	await browser.close();
-	for (const { server } of [before, after, tools]) await new Promise(done => server.close(done));
+	for (const { server } of [before, after, tools].filter(Boolean)) await new Promise(done => server.close(done));
 }
 console.log(JSON.stringify(report, null, 2));

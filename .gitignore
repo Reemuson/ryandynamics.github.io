@@ -53,3 +53,5 @@ Desktop.ini
 
 # Local verification output and Pages publication worktree
 /.theme-validation/
+/.deploy/
+/.wrangler/

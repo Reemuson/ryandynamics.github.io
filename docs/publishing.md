@@ -1,5 +1,8 @@
 # Building and publishing the website
 
+For the WP-WEB01 migration release and preview gate, see
+[Commercial website cutover](cloudflare-pages.md).
+
 The site is built **locally** and only the generated static files are published to the
 `gh-pages` branch. The source repository is public; the shared theme is private and is
 never committed, vendored or packaged here. GitHub Actions is not used to build or deploy.

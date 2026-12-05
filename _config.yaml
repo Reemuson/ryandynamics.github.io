@@ -44,6 +44,9 @@ exclude:
   - .theme-validation
   - docs
   - scripts
+  - hosting
+  - .deploy
+  - .wrangler
   - README.md
   - package.json
   - package-lock.json
