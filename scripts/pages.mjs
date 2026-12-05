@@ -22,6 +22,7 @@ const upload = join(release, 'upload');
 const manifest = join(release, 'manifest.json');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const pages_headers = async () => normalise_text(await readFile(join(root, 'hosting', '_headers')));
 
 async function file_paths(directory, prefix = '') {
 	const files = [];
@@ -94,7 +95,7 @@ async function package_release() {
 		await mkdir(resolve(destination, '..'), { recursive: true });
 		await writeFile(destination, await readFile(join(original, path)), { flag: 'wx' });
 	}
-	await writeFile(join(upload, '_headers'), await readFile(join(root, 'hosting', '_headers')), { flag: 'wx' });
+	await writeFile(join(upload, '_headers'), await pages_headers(), { flag: 'wx' });
 	const rules = await redirects();
 	await writeFile(join(upload, '_redirects'), rules.map(([from, to]) => `${from} ${to} 301\n`).join(''), { flag: 'wx' });
 	const data = await release_manifest();
@@ -111,7 +112,7 @@ async function release_manifest() {
 	for (const [path, identity] of expected) assert.deepEqual(files[path], identity, path);
 	assert(Object.keys(files).length <= 20_000, 'Pages Free file limit exceeded');
 	assert(Object.values(files).every(file => file.bytes <= 25 * 1024 * 1024), 'Pages asset size limit exceeded');
-	assert.equal(files._headers.sha256, digest(await readFile(join(root, 'hosting', '_headers'))));
+	assert.equal(files._headers.sha256, digest(await pages_headers()));
 	const expected_redirects = (await redirects()).map(([from, to]) => `${from} ${to} 301\n`).join('');
 	assert.equal(files._redirects.sha256, digest(expected_redirects));
 	return { ...baseline, project, archive_sha256: digest(await readFile(archive)), original: originals, upload: files };
